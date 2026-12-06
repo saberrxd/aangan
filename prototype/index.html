@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aangan parent prototype</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Latin:wght@400;500;600;700&family=Anek+Devanagari:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
+<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/fill/style.css">
+<style>
+/* VOICE everyday and calm: a trust-first app for parents hiring a nanny
+   IDEA the founder's own Aangan UI v1: white cards on limewash, evidence chips that show their source
+   PICTURE the working app itself, phone-framed on a laptop, full screen on the S26
+   COLOUR Limewash ground, Tulsi for brand and verified, Haldi only for what families report, Sindoor only for safety
+   TYPE Anek Latin + Anek Devanagari, one family for English and Hindi
+   LAYOUT laptop: screen list left, phone right; phone: the app fills the screen, tabs at the bottom */
+:root{color-scheme:light;--bg:light-dark(#FFFFFF,#111814);--card:light-dark(#FFFFFF,#1A231E);--ink:light-dark(#1C2A24,#E4EBE6);--moss:light-dark(#5A6B62,#A3B3AA);--seam:light-dark(#CCD6CE,#33423A);--tint:light-dark(#EEF2EB,#23312A);--line:light-dark(#7D8D84,#6E7F75);--tulsi:light-dark(#2D5E4C,#8DC5AA);--fill:light-dark(#2D5E4C,#3A7861);--on:#F3F7F4;--haldi:#F1B434;--sindoor:light-dark(#B3261E,#FF8A7F);--out:light-dark(#FFFFFF,#0A0F0C)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{background:var(--out);color:var(--ink);font:17px/1.45 'Anek Latin','Anek Devanagari',system-ui,sans-serif;overflow:hidden}
+.wrap{height:100%;display:grid;grid-template-columns:minmax(0,1fr)}
+.rail{display:none}
+.phone{height:100%;display:flex;flex-direction:column;background:var(--bg);position:relative;overflow:hidden}
+.sb{display:none}
+main{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:0 20px 28px}
+@media(min-width:900px){.wrap{grid-template-columns:300px 410px;justify-content:center;align-items:center;gap:64px;padding:24px}.rail{display:block;max-height:100%;overflow:auto}.phone{height:860px;max-height:100%;border:10px solid #1C2A24;border-radius:48px}.sb{display:flex;justify-content:space-between;padding:12px 30px 2px;font-weight:600;font-size:15px}}
+.rail h1{font-size:40px;line-height:1.05;margin:0 0 6px}
+.rail p{color:var(--moss);margin:0 0 18px}
+.rail a,.scr a{display:block;color:var(--ink);text-decoration:none;padding:7px 12px;border-radius:12px}
+.rail a.on{background:var(--card);color:var(--tulsi);font-weight:600}
+h1{font-size:30px;line-height:1.08;letter-spacing:-.01em;margin:0;font-weight:700;text-wrap:balance}
+h2{font-size:20px;line-height:1.2;margin:0 0 10px;font-weight:600}
+h3{font-size:19px;margin:0;font-weight:600}
+p{margin:0}
+.sub{color:var(--moss);margin-top:3px;font-size:16px}
+.hd{display:flex;gap:14px;align-items:center;padding:20px 0 18px}
+.bk{flex:none;width:48px;height:48px;border-radius:50%;background:var(--tint);display:grid;place-items:center;color:var(--ink);font-size:22px;text-decoration:none}
+.card{background:var(--card);border:1.5px solid var(--seam);border-radius:24px;padding:20px;margin-bottom:16px}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:56px;border-radius:999px;background:var(--fill);color:var(--on);font:inherit;font-weight:600;font-size:18px;border:2px solid var(--fill);text-decoration:none;cursor:pointer;padding:0 20px;white-space:nowrap}
+.btn:active,.opt:active,.heart:active{transform:scale(.98)}
+.btn.ghost{background:transparent;color:var(--tulsi);border-color:var(--tulsi)}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--tulsi);outline-offset:2px}
+.link{background:none;border:0;color:var(--tulsi);font:inherit;font-weight:600;padding:10px 0;cursor:pointer;text-decoration:underline;text-underline-offset:3px;min-height:44px}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:3px 12px;border-radius:999px;font-size:15px;font-weight:600;white-space:nowrap;border:2px solid transparent}
+.chip.v{background:var(--fill);color:var(--on);border-color:var(--fill)}
+.chip.o{border-color:var(--tulsi);color:var(--tulsi)}
+.chip.r{border-color:var(--haldi);color:var(--ink)}
+.chip.f{background:var(--haldi);color:#1C2A24}
+.tag{display:inline-block;font-size:14px;font-weight:600;color:var(--moss);background:var(--tint);border-radius:8px;padding:2px 10px;margin-top:12px}
+.who{display:flex;gap:16px;align-items:center}
+.who h3 a{color:inherit;text-decoration:none}
+.av{flex:none;width:64px;height:64px;border-radius:50%;background:var(--tint);color:var(--tulsi);display:grid;place-items:center;font-weight:700;font-size:22px}
+.rows{margin:14px 0 16px}
+.rows div{display:flex;justify-content:space-between;gap:16px;padding:5px 0}
+.rows dt{color:var(--moss);flex:none}
+.rows dd{margin:0;text-align:right}
+.ck{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:7px 0}
+.banner{background:var(--fill);color:var(--on);border-radius:24px;padding:22px;margin-bottom:16px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px}
+.banner h2{font-size:23px;line-height:1.15;margin:0}
+.banner p{margin-top:8px;font-size:16px}
+.banner>i{font-size:60px;grid-row:span 2}
+.banner .link{color:var(--on);justify-self:start}
+.car{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:4px -20px 20px;padding:0 20px 4px;scrollbar-width:none}
+.car>div{flex:0 0 80%;scroll-snap-align:start;background:var(--tint);border-radius:20px;padding:18px}
+.car i{font-size:30px;color:var(--tulsi)}
+.car h3{margin:8px 0 4px}
+.trust{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 12px}
+.trust div{display:flex;gap:10px;align-items:center;font-weight:500;line-height:1.2}
+.trust i{font-size:28px;color:var(--tulsi);flex:none}
+.fl{display:flex;gap:8px;overflow-x:auto;margin:0 -20px 16px;padding:0 20px;scrollbar-width:none}
+.opt{flex:none;display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;border-radius:999px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:16px;cursor:pointer}
+.opt.on{border-color:var(--tulsi);background:var(--tint);color:var(--tulsi);font-weight:600}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+label,.lb{display:block;font-weight:600;margin:18px 0 6px}
+input,select,textarea{width:100%;min-height:52px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:18px;padding:10px 14px}
+textarea{min-height:88px;resize:vertical}
+.sb{position:relative}.sb>i{position:absolute;left:16px;top:50%;transform:translateY(-50%);font-size:22px;color:var(--moss);pointer-events:none}.sb input{padding-left:48px}
+.sug{display:grid;gap:8px;margin:4px 0 8px}.sug:empty{display:none}
+.sug button{display:flex;align-items:center;gap:12px;width:100%;min-height:56px;padding:10px 14px;border:1.5px solid var(--seam);border-radius:16px;background:var(--card);color:var(--ink);font:inherit;font-size:17px;text-align:left;cursor:pointer}
+.sug button>i{font-size:22px;color:var(--tulsi);flex:none}.sug small{display:block;color:var(--moss);font-size:14px}
+.geo{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:52px;margin:8px 0 4px;border:2px solid var(--tulsi);border-radius:999px;background:transparent;color:var(--tulsi);font:inherit;font-weight:600;font-size:17px;cursor:pointer}
+.geo i{font-size:22px}
+.dpw{margin:0 0 8px;color:var(--moss)}.dpw summary{min-height:44px;display:flex;align-items:center;gap:6px;cursor:pointer;color:var(--tulsi);font-weight:600;list-style:none}.dpw summary::-webkit-details-marker{display:none}.dpw p{margin:0 0 8px}
+.picked{display:flex;gap:12px;align-items:flex-start;padding:14px;border:2px solid var(--tulsi);border-radius:16px;background:var(--tint)}.picked>i{font-size:24px;color:var(--tulsi);margin-top:2px}.picked>div{flex:1;display:grid;gap:2px}.picked a{color:var(--tulsi);font-weight:600;display:inline-flex;align-items:center;gap:4px;min-height:32px}
+.help{color:var(--moss);font-size:15px;margin-top:6px}
+.err{display:flex;gap:6px;align-items:center;font-weight:600;font-size:15px;margin-top:6px}
+.chk{display:flex;gap:12px;align-items:flex-start;font-weight:400;margin:18px 0}
+.chk input{width:24px;height:24px;min-height:0;flex:none;margin:2px 0 0;accent-color:var(--fill)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.bar{position:sticky;bottom:0;background:linear-gradient(transparent,var(--bg) 30%);padding:28px 0 4px;display:flex;gap:12px;align-items:center}
+.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:var(--card);border-top:2px solid var(--tulsi);padding:6px 4px calc(6px + env(safe-area-inset-bottom,0px))}
+.tabs[hidden]{display:none}
+.tabs a{display:flex;flex-direction:column;align-items:center;gap:2px;color:var(--moss);text-decoration:none;font-size:14px;padding:4px 0;min-height:52px}
+.tabs i{font-size:24px;padding:2px 18px;border-radius:999px}
+.tabs a.on{color:var(--tulsi);font-weight:600}
+.tabs a.on i{background:var(--tint)}
+.hero{background:var(--fill);color:var(--on);margin:0 -20px 24px;padding:40px 24px 32px;min-height:340px;display:flex;flex-direction:column}
+.mark{width:76px;height:76px;border-radius:24px;background:var(--bg);display:grid;place-items:center}
+.mark span{width:26px;height:26px;border-radius:50%;background:var(--haldi)}
+.word{font-size:64px;font-weight:700;letter-spacing:-.02em;line-height:1;margin-top:auto}
+.hero p{font-size:20px;margin-top:10px;max-width:22ch}
+.langs{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+.langs .opt{min-height:64px;font-size:20px;border-radius:20px}
+.note{color:var(--moss);font-size:14px;margin:14px 0}
+.stg{display:inline-flex;gap:3px}
+.stg b{width:12px;height:12px;border:2px solid var(--tulsi);border-radius:3px}
+.stg b.f{background:var(--tulsi)}
+.say{display:flex;align-items:center;gap:10px;padding:8px 0;width:100%;background:none;border:0;color:inherit;font:inherit;text-align:left;cursor:pointer;min-height:44px}
+.say span:first-child{flex:1}
+.quote{background:var(--tint);border-radius:16px;padding:16px;margin:6px 0 8px}
+.quote p:first-child{font-size:19px;margin-bottom:8px}
+.tl{list-style:none;padding:0;margin:6px 0}
+.tl li{display:grid;grid-template-columns:32px minmax(0,1fr);gap:12px;padding-bottom:18px;position:relative}
+.tl li::before{content:'';position:absolute;left:15px;top:34px;bottom:2px;width:2px;background:var(--seam)}
+.tl li:last-child{padding-bottom:0}
+.tl li:last-child::before{display:none}
+.dot{width:32px;height:32px;border-radius:50%;border:2px solid var(--seam);display:grid;place-items:center;background:var(--card);color:var(--on)}
+.done .dot{background:var(--fill);border-color:var(--fill)}
+.now .dot{border:8px solid var(--tulsi)}
+.tl p{color:var(--moss);font-size:16px}
+.safe{border:2px solid var(--sindoor);border-radius:20px;padding:16px;margin-bottom:16px}
+.safe h3{color:var(--sindoor);display:flex;gap:8px;align-items:center}
+.safe .rows{margin:8px 0 0}
+.big{font-size:22px;font-weight:700;white-space:nowrap}
+.plan{display:block;width:100%;text-align:left;font:inherit;color:inherit;background:var(--card);border:2px solid var(--seam);border-radius:24px;padding:18px 20px;margin-bottom:12px;cursor:pointer}
+.plan.on{border-color:var(--tulsi)}
+.plan .top{display:flex;gap:12px;align-items:center}
+.plan .top b{font-size:20px;flex:1}
+.plan .top i{font-size:28px;color:var(--tulsi)}
+.plan p{color:var(--moss);margin-top:6px}
+.sum div{display:flex;justify-content:space-between;gap:12px;padding:5px 0}
+.num{white-space:nowrap;font-variant-numeric:tabular-nums}
+.sum .tot{border-top:2px solid var(--seam);margin-top:8px;padding-top:12px;font-weight:700;font-size:20px}
+.ok{display:flex;gap:12px;align-items:flex-start;background:var(--tint);border-radius:20px;padding:16px}
+.ok i{font-size:28px;color:var(--tulsi);flex:none}
+.tog{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px 0;width:100%;background:none;border:0;font:inherit;color:inherit;text-align:left;cursor:pointer;min-height:52px}
+.tog small{display:block;color:var(--moss);font-size:15px}
+.sw{flex:none;width:52px;height:32px;border-radius:999px;background:var(--seam);position:relative;transition:background .2s}
+.sw::after{content:'';position:absolute;top:4px;left:4px;width:24px;height:24px;border-radius:50%;background:var(--card);transition:transform .2s}
+.sw.on{background:var(--fill)}
+.sw.on::after{transform:translateX(20px)}
+.empty{text-align:center;padding:40px 12px}
+.empty i{font-size:56px;color:var(--tulsi)}
+.empty p{color:var(--moss);margin:10px 0 20px}
+.toast{position:absolute;left:16px;right:16px;bottom:88px;background:var(--ink);color:var(--bg);border-radius:16px;padding:14px 16px;font-weight:500;opacity:0;transform:translateY(8px);transition:opacity .25s,transform .25s;pointer-events:none;z-index:2}
+.toast.show{opacity:1;transform:none}
+.banner .cta{grid-column:1/-1;justify-self:start;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;margin-top:12px;border-radius:999px;background:var(--bg);color:var(--tulsi);font-weight:600;text-decoration:none}
+.steps{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px}
+.steps div{display:flex;gap:8px;align-items:center;font-weight:500;line-height:1.2}
+.steps i{font-size:24px;flex:none}
+.ev{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:4px 0 20px}
+.ev a{border-radius:20px;padding:16px;text-decoration:none;color:#1C2A24;background:var(--haldi);display:flex;flex-direction:column;gap:8px}
+.ev a+a{background:var(--fill);color:var(--on)}
+.ev em{font-style:normal;font-weight:600;font-size:15px;margin-top:auto;display:flex;align-items:center;gap:4px}
+.ev b{font-size:clamp(28px,9vw,40px);line-height:1;font-weight:700;letter-spacing:-.02em}
+.ev a+a b{color:var(--on)}
+.ev span{font-size:15px;line-height:1.3}
+.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.seg .opt{padding:0 6px}
+.pv{display:flex;align-items:center;gap:8px;color:var(--moss);font-size:16px;margin-top:12px;flex-wrap:wrap}
+.acts{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-bottom:16px}
+.acts .btn{font-size:16px;padding:0 10px;min-height:52px}
+.cmp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 14px}
+.cmp .lab{grid-column:1/-1;color:var(--moss);font-size:15px;margin:12px 0 2px;padding-top:12px;border-top:1px solid var(--seam)}
+.cmp .val{font-size:16px;line-height:1.35}
+.cmp .av{width:48px;height:48px;font-size:17px;margin-bottom:6px}
+.wa{background:var(--tint);border-radius:20px 20px 20px 4px;padding:14px 16px;margin-bottom:4px}
+.kit{padding:0;margin:0;list-style:none}
+.kit .chk{margin:10px 0}
+.opt.on::before{content:'';flex:none;width:6px;height:12px;border:solid currentColor;border-width:0 2.5px 2.5px 0;transform:rotate(45deg);margin:-4px 10px 0 2px}
+.sl{flex:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:56px;padding:0 18px;border-radius:999px;border:2px solid var(--tulsi);background:transparent;color:var(--tulsi);font:inherit;font-weight:600;font-size:17px;cursor:pointer;white-space:nowrap}
+.sl i{font-size:22px}
+.sl.on{background:var(--tint)}
+.two .btn,.two .sl{font-size:16px;padding:0 10px}
+.demo{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:48px;margin:8px 0 16px;border:2px dashed var(--line);border-radius:16px;background:transparent;color:var(--moss);font:inherit;font-size:16px;cursor:pointer}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-top:16px}
+.pill{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border-radius:999px;background:var(--tint);color:var(--ink);font:inherit;font-weight:600;border:0;cursor:pointer}
+.pill .ph-map-pin{color:var(--tulsi);font-size:20px}
+.lsw{display:flex;background:var(--tint);border-radius:999px;padding:4px;flex:none}
+.lsw button{min-width:48px;min-height:40px;border:0;border-radius:999px;background:transparent;color:var(--moss);font:inherit;font-weight:600;cursor:pointer}
+.lsw button.on{background:var(--fill);color:var(--on)}
+.mini{margin:0;font-weight:500;font-size:15px;color:var(--moss)}
+.mini select{margin-top:4px}
+.tabs a{position:relative}
+.tabs .n{position:absolute;top:0;left:calc(50% + 8px);min-width:20px;height:20px;padding:0 6px;border-radius:10px;background:var(--fill);color:var(--on);font-size:13px;font-weight:700;display:grid;place-items:center}
+.say .ph-caret-down{color:var(--tulsi);font-size:20px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="rail" aria-label="Prototype screens">
+    <h1>Aangan</h1>
+    <p>Parent app prototype, v1. Every nanny, date and price is sample data. Open the same link on your phone to use it full screen.</p>
+    <div id="rail"></div>
+  </nav>
+  <div class="phone">
+    <div class="sb" aria-hidden="true"><span>9:41</span><span><i class="ph-fill ph-cell-signal-full"></i> <i class="ph-fill ph-wifi-high"></i> <i class="ph-fill ph-battery-full"></i></span></div>
+    <main id="app"></main>
+    <nav class="tabs" id="tabs"></nav>
+    <div class="toast" id="toast" role="status"></div>
+  </div>
+</div>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const T={en:{
+tagline:'Childcare your neighbours can vouch for.',chooseLang:'Choose your language',changeLater:'You can change this later in Account.',continue:'Continue',
+whereTitle:'Where do you need a nanny?',whereSub:'We check for verified nannies near you. You can look around without logging in.',pincode:'Pincode',pinHelp:'Type a street or area, a 6-digit pincode, or your DIGIPIN.',pinErr:'No match. Try a pincode, or a DIGIPIN like 4P3-JK8-52C9.',orPick:'Or pick your area',check:'Check my area',
+notYet:'We are not in {pin} yet',waitSub:'Aangan is starting in a few Bengaluru areas. Leave your number and we will message you when nannies near you are verified.',phoneOpt:'Mobile number (optional)',joinWait:'Join the waitlist',onList:'You are on the list for {pin}. We will message you, nothing else.',tryOther:'Try another pincode',
+nearArea:'Nannies near {area}',change:'Change area',sample:'Sample profile',sampleNote:'Prototype: every nanny, date and price here is sample data.',checks:'Checks',exp:'Experience',yrs:'{n} years',rng:'{a} to {b}',langs:'Languages',salary:'Expects',pm:'a month',out:'Live-out',in:'Live-in',either:'Live-in or out',seeProfile:'See profile',
+ck_id:'Identity and address',ck_police:'Police verification',ck_aid:'Infant first aid, safe sleep',ck_ref:'Past employers',s_id:'ID',s_police:'police',s_aid:'first aid',s_ref:'references',f_all:'All',f_infant:'Newborn care',noMatch:'No nannies match these filters.',clear:'Clear filters',
+hwT:'Find a nanny you both trust',hw1:'Browse checked nannies',hw2:'Decide together',hw3:'Try a paid trial day',hw4:'Hire on a monthly plan',
+apT:'Decide together',apB:'Add your partner. You share one shortlist and see each other’s verdicts.',apC:'Add your partner',waitT:'Waiting for {p} to join',waitB:'They log in with their own number from the invite.',
+unseenT:'{p} has not seen {names} yet',unseenB:'Remind them so you can decide together.',remind:'Remind on WhatsApp',waRemind:'Have a look at {names} on Aangan when you get a minute.',
+bothT:'You both like {name}',bothB:'Book a trial day while she is free.',kitT:'Trial day coming up',kitB:'What to ask her, what to watch for, what to keep ready.',kitC:'Open the trial-day kit',
+wkT:'Her first week',wkB:'Expect a few unsure days. Agree on a daily update time and talk it over together on Friday.',evB:'told us {name} {say}. We called each one.',evP:'{name}’s police verification came back clear.',
+yourV:'Would you hire her?',shortlisted:'Shortlisted',homeT:'Nannies near you',month:'Month',year:'Year',start:'Starts at',end:'Ends at',nextInfo:'What happens next: we ask {name} and reply within a day. Your address is shared only after the trial is confirmed.',yourData:'Your data',areaL:'Your area',srch:'Street, area, pincode or DIGIPIN',useLoc:'Use my current location',locating:'Finding your location',locFail:'Could not get your location. Search instead, or type your DIGIPIN.',usePin:'Check pincode {p}',useDP:'DIGIPIN {d}',near:'Near {a}',pinned:'Your current location',map:'Check on map',chg:'Change',flat:'Flat or house number, floor',locErr:'Pick your address from the search, or use your current location',thatArea:'that area',dpWhat:'What is a DIGIPIN?',dpAbout:'A 10-character code from India Post for your exact doorstep, about a 4 metre square. Type it with or without dashes, or tap Use my current location and we work it out for you.',v_yes:'Yes',v_maybe:'Maybe',v_no:'No',pSaid:'{p}: {v}',pNotSeen:'{p} has not seen her yet',bothLike:'You both like her',addP:'Add your partner to decide together',
+compare:'Compare',shareFam:'Share with family',pVotes:'Prototype: {p} gives verdicts',cmpT:'Compare',cmpS:'Pick two from your shortlist',cmpNeed:'Shortlist at least two nannies to compare.',verdicts:'Verdicts',you:'You',topSay:'Families say most',none:'None yet',
+shT:'Share with family',shS:'For grandparents and anyone helping you decide.',msg:'What they get on WhatsApp',waMsg:'We are choosing a nanny on Aangan. These are the ones we like: {names}. Have a look and tell us what you think: {link}',wa:'Share on WhatsApp',copy:'Copy link',copied:'Link copied',copyFail:'Could not copy. Press and hold the link instead.',seeT:'What they will see',seeNote:'Only the nannies’ public profiles. Not your address, numbers or children’s details. They cannot book or change anything.',sampleLink:'Sample link. The real one is made when you share.',
+inT:'Decide together',inS:'Add your partner. You share one shortlist, see each other’s verdicts, and both get her number once a trial is confirmed.',pName:'What should we call them?',pPhone:'Their mobile number',nameErr:'Add a name',sendInv:'Send invite',invSent:'{p} is invited. They log in with their own number.',pJoin:'Prototype: {p} joins',joined:'{p} joined your family',partner:'Partner',t3sb:'Her number is now shared with you and {p}, and your address with her.',
+kT:'Trial-day kit',kS:'For the day with {name}. Tick things off as you go.',kAsk:'Ask her',kWatch:'Watch for',kReady:'Keep ready',
+ka1:'How do you settle a baby who will not sleep?',ka2:'If the baby had a fever and you could not reach us, what would you do?',ka3:'How do you like to tell parents about the day?',ka4:'Which days might you need off each month?',
+kw1:'She washes her hands before feeds and nappy changes',kw2:'She talks and plays with the baby, not only watches',kw3:'She asks about allergies, routines and medicines',kw4:'Her phone stays away while the baby is awake',
+kr1:'Feeding times and amounts, written down',kr2:'Both your numbers, plus 112 and 1098, on the fridge',kr3:'Your doctor’s name and number',kr4:'A plan for keys if she arrives before you leave',
+c1T:'Start with a trial day',c1B:'Pay her for one day, see how she is with your child, then decide.',c2T:'Agreement and payslips',c2B:'On the Payroll plan we handle salary, leave and attendance.',c3T:'Backup when she is away',c3B:'Membership sends a verified nanny on her leave days.',
+trustT:'What every nanny goes through',tr1:'Identity checked',tr2:'Police verification',tr3:'First-aid training',tr4:'References called',
+verified:'Verified {d}',trained:'Trained {d}',refs:'{n} called',inprog:'In progress',wechecked:'What we checked',famSay:'What families say',fam:'{n} families',fam1:'1 family',calledNote:'From past employers we called by phone. Tap a line to read what they said.',noReports:'New to Aangan. No family reports yet, so we show only what we checked.',inWords:'In her words',work:'Work',ages:'Ages',nb:'Newborn to 3 years',older:'1 to 5 years',prevFam:'Past families',
+bookTrial:'Book a trial day',shortlist:'Shortlist',added:'Added to your shortlist',removed:'Removed from your shortlist',st_1:'Early signal',st_2:'Emerging pattern',st_3:'Established',
+otpTitle:'Log in with your phone',otpWhy:'You need to log in to shortlist or book a trial. Browsing stays open to everyone.',phone:'Mobile number',sendCode:'Send code',codeSent:'Enter the 6-digit code sent to +91 {p}',code:'Code',verify:'Verify',demoNote:'Prototype: any 10-digit number works. The code is 123456.',phoneErr:'Enter a 10-digit mobile number',codeErr:'That code is wrong. Try 123456.',agree:'I agree to the privacy notice. My number is used to log in, and shared with a nanny only after a trial is confirmed.',agreeErr:'Please agree to continue',editNum:'Change number',
+famTitle:'About your family',famSub:'Used only to match nannies. We never ask for children’s names or photos.',child:'Child {n}, born in',addChild:'Add another child',remove:'Remove',under1:'Under 1 year',ageN:'{n} years old',hoursQ:'Hours you need',from:'From',to:'to',modeQ:'Live-in or live-out',langQ:'Languages at home',consentMatch:'Use these details to match nannies for me',consentErr:'Please allow this so we can match nannies',saveCont:'Save and continue',
+slTitle:'Your shortlist',slEmpty:'Nobody here yet. Tap the heart on a nanny to keep her here.',browse:'Browse nannies',
+trialTitle:'Trial day with {name}',pickDay:'Pick a day',pickSlot:'How long',half:'Half day, 9 am to 1 pm',full:'Full day, 9 am to 6 pm',addr:'Your address',addrHelp:'Shared with her only after she accepts and we confirm the trial.',addrErr:'Add your flat or house number so she can find you',trialPay:'Trial pay to {name}',payNote:'You pay her directly at the end of the day. Aangan charges nothing for the trial.',request:'Request trial',
+trialsTitle:'Trials',noTrial:'No trial booked yet.',sampleTrial:'Show a sample trial',t1:'Request sent',t1s:'We ask {name} and reply within a day.',t2:'{name} accepted',t2s:'We are confirming the day with her.',t3:'Trial confirmed',t3s:'Her number and your address are now shared with each other.',t4:'Trial day done',t4s:'Tell us how it went.',herNum:'Her number',safety:'On the trial day',emerg:'Emergency',childline:'Childline',next:'Prototype: move to the next step',howWent:'How did it go?',hire:'Hire {name}',notThis:'Not this time',cancel:'Cancel trial',
+hireSub:'Agreement and monthly plan',agreement:'Agreement',sal:'Salary',hours:'Hours',weekdays:'Weekdays',leave:'Paid leave',leaveV:'2 days a month',notice:'Notice',noticeV:'2 weeks',employer:'You are {name}’s employer. On a plan, we handle payments and paperwork.',choosePlan:'Choose a plan',payroll:'Payroll',payrollD:'Salary payments, attendance, leave and payslips',member:'Membership',memberD:'Everything in Payroll, plus a backup nanny on her leave days and a replacement if it does not work out',mo:'{v} a month',switchNote:'You can switch plans every month.',matchFee:'Matching fee, one time',gst:'GST on our fees',due:'Due for the first month',accept:'Accept and confirm',noPay:'Sample prices. Nothing is charged in this app yet. We call you to settle the first month.',doneMsg:'Confirmed. We will call you within a day to settle the first month.',
+accTitle:'Account',loggedAs:'Logged in as',notLogged:'Not logged in',login:'Log in',lang:'Language',famDet:'Family details',edit:'Edit',notSet:'Not added yet',consents:'Your consents',cc1:'Account and login',cc1s:'Needed for the app to work',cc2:'Use family details for matching',cc3:'Updates on WhatsApp',del:'Delete my account',delSub:'This removes your number, family details, shortlist and trials. It cannot be undone.',delYes:'Delete everything',keep:'Keep my account',deleted:'Your account is deleted.',logout:'Log out',screens:'All screens (prototype)',back:'Back',find:'Find',trials:'Trials'
+},hi:{
+tagline:'बच्चों की देखभाल, जिस पर आपके पड़ोसी भरोसा करते हैं।',chooseLang:'अपनी भाषा चुनें',changeLater:'इसे बाद में अकाउंट में बदल सकते हैं।',continue:'आगे बढ़ें',
+whereTitle:'आपको नैनी कहाँ चाहिए?',whereSub:'हम देखते हैं कि आपके पास सत्यापित नैनी हैं या नहीं। देखने के लिए लॉग इन ज़रूरी नहीं।',pincode:'पिनकोड',pinHelp:'सड़क या इलाका, 6 अंकों का पिनकोड, या अपना DIGIPIN लिखें।',pinErr:'कुछ नहीं मिला। पिनकोड, या 4P3-JK8-52C9 जैसा DIGIPIN आज़माएं।',orPick:'या अपना इलाका चुनें',check:'मेरा इलाका जांचें',
+notYet:'हम अभी {pin} में नहीं हैं',waitSub:'आंगन बेंगलुरु के कुछ इलाकों में शुरू हो रहा है। अपना नंबर छोड़ें, आपके पास की नैनी सत्यापित होते ही हम आपको बताएंगे।',phoneOpt:'मोबाइल नंबर (ज़रूरी नहीं)',joinWait:'वेटलिस्ट में जुड़ें',onList:'आप {pin} की लिस्ट में हैं। हम सिर्फ़ यही संदेश भेजेंगे।',tryOther:'दूसरा पिनकोड आज़माएं',
+nearArea:'{area} के पास नैनी',change:'इलाका बदलें',sample:'नमूना प्रोफ़ाइल',sampleNote:'प्रोटोटाइप: यहाँ की हर नैनी, तारीख और कीमत नमूना है।',checks:'जांच',exp:'अनुभव',yrs:'{n} साल',rng:'{a} से {b}',langs:'भाषाएं',salary:'वेतन की उम्मीद',pm:'महीना',out:'आकर काम',in:'साथ रहकर',either:'दोनों में से कोई',seeProfile:'प्रोफ़ाइल देखें',
+ck_id:'पहचान और पता',ck_police:'पुलिस सत्यापन',ck_aid:'शिशु प्राथमिक चिकित्सा, सुरक्षित नींद',ck_ref:'पिछले परिवार',s_id:'पहचान',s_police:'पुलिस',s_aid:'प्राथमिक चिकित्सा',s_ref:'रेफ़रेंस',f_all:'सभी',f_infant:'नवजात देखभाल',noMatch:'इन फ़िल्टर से कोई नैनी नहीं मिली।',clear:'फ़िल्टर हटाएं',
+hwT:'ऐसी नैनी जिस पर आप दोनों भरोसा करें',hw1:'जांची हुई नैनी देखें',hw2:'साथ मिलकर तय करें',hw3:'एक दिन का पेड ट्रायल',hw4:'मासिक प्लान पर रखें',
+apT:'साथ मिलकर तय करें',apB:'अपने जीवनसाथी को जोड़ें। एक ही शॉर्टलिस्ट, और एक-दूसरे की राय दिखेगी।',apC:'जीवनसाथी को जोड़ें',waitT:'{p} के जुड़ने का इंतज़ार',waitB:'वे न्योते से अपने नंबर से लॉग इन करेंगे।',
+unseenT:'{p} ने अभी {names} को नहीं देखा',unseenB:'उन्हें याद दिलाएं ताकि आप साथ तय कर सकें।',remind:'व्हाट्सऐप पर याद दिलाएं',waRemind:'समय मिले तो आंगन पर {names} को देख लेना।',
+bothT:'आप दोनों को {name} पसंद हैं',bothB:'उनके खाली रहते ट्रायल दिन बुक करें।',kitT:'ट्रायल दिन आने वाला है',kitB:'उनसे क्या पूछें, किस पर ध्यान दें, क्या तैयार रखें।',kitC:'ट्रायल दिन की सूची खोलें',
+wkT:'उनका पहला हफ़्ता',wkB:'शुरू के कुछ दिन थोड़े अनिश्चित होंगे। रोज़ अपडेट का एक समय तय करें और शुक्रवार को साथ बैठकर बात करें।',evB:'ने बताया कि {name} {say}। हमने हर परिवार से बात की।',evP:'{name} का पुलिस सत्यापन साफ़ आया।',
+yourV:'क्या आप इन्हें रखेंगे?',shortlisted:'शॉर्टलिस्ट में',homeT:'आपके पास नैनी',month:'महीना',year:'साल',start:'शुरू',end:'खत्म',nextInfo:'आगे क्या होगा: हम {name} से पूछकर एक दिन में बताएंगे। आपका पता ट्रायल पक्का होने के बाद ही दिखेगा।',yourData:'आपका डेटा',areaL:'आपका इलाका',srch:'सड़क, इलाका, पिनकोड या DIGIPIN',useLoc:'मेरी अभी की लोकेशन लें',locating:'आपकी लोकेशन ढूंढ रहे हैं',locFail:'लोकेशन नहीं मिली। खोजें, या अपना DIGIPIN लिखें।',usePin:'पिनकोड {p} जांचें',useDP:'DIGIPIN {d}',near:'{a} के पास',pinned:'आपकी अभी की लोकेशन',map:'मैप पर देखें',chg:'बदलें',flat:'फ़्लैट या मकान नंबर, मंज़िल',locErr:'खोज से अपना पता चुनें, या अभी की लोकेशन लें',thatArea:'उस इलाके',dpWhat:'DIGIPIN क्या है?',dpAbout:'इंडिया पोस्ट का 10 अक्षरों का कोड, जो आपके दरवाज़े की सही जगह (करीब 4 मीटर) बताता है। डैश के साथ या बिना लिखें, या मेरी अभी की लोकेशन लें दबाएं, हम खुद निकाल देंगे।',v_yes:'हां',v_maybe:'शायद',v_no:'नहीं',pSaid:'{p}: {v}',pNotSeen:'{p} ने अभी इन्हें नहीं देखा',bothLike:'आप दोनों को पसंद',addP:'साथ तय करने के लिए जीवनसाथी को जोड़ें',
+compare:'तुलना करें',shareFam:'परिवार से साझा करें',pVotes:'प्रोटोटाइप: {p} राय देते हैं',cmpT:'तुलना',cmpS:'शॉर्टलिस्ट से दो चुनें',cmpNeed:'तुलना के लिए कम से कम दो नैनी शॉर्टलिस्ट करें।',verdicts:'राय',you:'आप',topSay:'परिवार सबसे ज़्यादा कहते हैं',none:'अभी नहीं',
+shT:'परिवार से साझा करें',shS:'दादा-दादी, नाना-नानी या जो भी फ़ैसले में मदद करें।',msg:'उन्हें व्हाट्सऐप पर क्या मिलेगा',waMsg:'हम आंगन पर नैनी चुन रहे हैं। हमें ये पसंद हैं: {names}। देखकर अपनी राय बताइए: {link}',wa:'व्हाट्सऐप पर भेजें',copy:'लिंक कॉपी करें',copied:'लिंक कॉपी हुआ',copyFail:'कॉपी नहीं हुआ। लिंक को दबाकर रखें।',seeT:'उन्हें क्या दिखेगा',seeNote:'सिर्फ़ नैनी की सार्वजनिक प्रोफ़ाइल। आपका पता, नंबर या बच्चों की जानकारी नहीं। वे कुछ बुक या बदल नहीं सकते।',sampleLink:'नमूना लिंक। असली लिंक साझा करते समय बनेगा।',
+inT:'साथ मिलकर तय करें',inS:'अपने जीवनसाथी को जोड़ें। एक ही शॉर्टलिस्ट, एक-दूसरे की राय, और ट्रायल पक्का होने पर दोनों को नैनी का नंबर।',pName:'उन्हें क्या कहें?',pPhone:'उनका मोबाइल नंबर',nameErr:'नाम डालें',sendInv:'न्योता भेजें',invSent:'{p} को न्योता भेजा। वे अपने नंबर से लॉग इन करेंगे।',pJoin:'प्रोटोटाइप: {p} जुड़ते हैं',joined:'{p} आपके परिवार से जुड़े',partner:'जीवनसाथी',t3sb:'अब उनका नंबर आपको और {p} को, और आपका पता उन्हें दिख रहा है।',
+kT:'ट्रायल दिन की सूची',kS:'{name} के साथ दिन के लिए। जैसे-जैसे हो, टिक करें।',kAsk:'उनसे पूछें',kWatch:'ध्यान दें',kReady:'तैयार रखें',
+ka1:'बच्चा न सोए तो आप कैसे सुलाती हैं?',ka2:'बच्चे को बुखार हो और हमसे बात न हो पाए, तो आप क्या करेंगी?',ka3:'आप माता-पिता को दिन के बारे में कैसे बताना पसंद करती हैं?',ka4:'हर महीने किन दिनों आपको छुट्टी चाहिए हो सकती है?',
+kw1:'दूध पिलाने और डायपर बदलने से पहले हाथ धोती हैं',kw2:'बच्चे से बात करती और खेलती हैं, सिर्फ़ देखती नहीं',kw3:'एलर्जी, दिनचर्या और दवाओं के बारे में पूछती हैं',kw4:'बच्चा जागा हो तो फ़ोन दूर रखती हैं',
+kr1:'दूध और खाने का समय और मात्रा, लिखकर',kr2:'आप दोनों के नंबर, साथ में 112 और 1098, फ़्रिज पर',kr3:'आपके डॉक्टर का नाम और नंबर',kr4:'अगर वे आपके निकलने से पहले आएं, तो चाबी की व्यवस्था',
+c1T:'पहले एक ट्रायल दिन',c1B:'एक दिन का भुगतान करें, देखें वे आपके बच्चे के साथ कैसी हैं, फिर तय करें।',c2T:'अनुबंध और पेस्लिप',c2B:'पेरोल प्लान में वेतन, छुट्टी और हाज़िरी हम संभालते हैं।',c3T:'उनकी छुट्टी पर बैकअप',c3B:'मेंबरशिप में उनकी छुट्टी के दिन सत्यापित नैनी आती है।',
+trustT:'हर नैनी की जांच',tr1:'पहचान की जांच',tr2:'पुलिस सत्यापन',tr3:'प्राथमिक चिकित्सा प्रशिक्षण',tr4:'रेफ़रेंस से बात',
+verified:'सत्यापित {d}',trained:'प्रशिक्षित {d}',refs:'{n} से बात',inprog:'जारी है',wechecked:'हमने क्या जांचा',famSay:'परिवार क्या कहते हैं',fam:'{n} परिवार',fam1:'1 परिवार',calledNote:'पिछले परिवारों से फ़ोन पर बात करके। उनकी बात पढ़ने के लिए लाइन दबाएं।',noReports:'आंगन पर नई हैं। अभी परिवारों की राय नहीं है, इसलिए सिर्फ़ हमारी जांच दिखा रहे हैं।',inWords:'उनके शब्दों में',work:'काम',ages:'उम्र',nb:'नवजात से 3 साल',older:'1 से 5 साल',prevFam:'पिछले परिवार',
+bookTrial:'ट्रायल दिन बुक करें',shortlist:'शॉर्टलिस्ट',added:'शॉर्टलिस्ट में जोड़ा गया',removed:'शॉर्टलिस्ट से हटाया गया',st_1:'शुरुआती संकेत',st_2:'उभरता पैटर्न',st_3:'पक्का पैटर्न',
+otpTitle:'फ़ोन से लॉग इन करें',otpWhy:'शॉर्टलिस्ट या ट्रायल बुक करने के लिए लॉग इन ज़रूरी है। देखना सबके लिए खुला है।',phone:'मोबाइल नंबर',sendCode:'कोड भेजें',codeSent:'+91 {p} पर भेजा गया 6 अंकों का कोड डालें',code:'कोड',verify:'पुष्टि करें',demoNote:'प्रोटोटाइप: कोई भी 10 अंकों का नंबर चलेगा। कोड 123456 है।',phoneErr:'10 अंकों का मोबाइल नंबर डालें',codeErr:'कोड गलत है। 123456 आज़माएं।',agree:'मैं गोपनीयता सूचना से सहमत हूँ। मेरा नंबर लॉग इन के लिए है, और ट्रायल पक्का होने के बाद ही नैनी को दिया जाएगा।',agreeErr:'आगे बढ़ने के लिए सहमति दें',editNum:'नंबर बदलें',
+famTitle:'आपके परिवार के बारे में',famSub:'सिर्फ़ नैनी मिलाने के लिए। हम बच्चों के नाम या फ़ोटो कभी नहीं मांगते।',child:'बच्चा {n}, जन्म',addChild:'एक और बच्चा जोड़ें',remove:'हटाएं',under1:'1 साल से कम',ageN:'{n} साल',hoursQ:'आपको किस समय चाहिए',from:'से',to:'तक',modeQ:'साथ रहकर या आकर',langQ:'घर की भाषाएं',consentMatch:'मेरे लिए नैनी मिलाने में इनका उपयोग करें',consentErr:'नैनी मिलाने के लिए यह अनुमति दें',saveCont:'सेव करें और आगे बढ़ें',
+slTitle:'आपकी शॉर्टलिस्ट',slEmpty:'अभी कोई नहीं। किसी नैनी पर दिल दबाएं ताकि वे यहाँ रहें।',browse:'नैनी देखें',
+trialTitle:'{name} के साथ ट्रायल दिन',pickDay:'दिन चुनें',pickSlot:'कितनी देर',half:'आधा दिन, सुबह 9 से दोपहर 1',full:'पूरा दिन, सुबह 9 से शाम 6',addr:'आपका पता',addrHelp:'उनके मानने और ट्रायल पक्का होने के बाद ही उन्हें दिखेगा।',addrErr:'फ़्लैट या मकान नंबर डालें ताकि वे आप तक पहुंच सकें',trialPay:'{name} को ट्रायल का भुगतान',payNote:'दिन के अंत में सीधे उन्हें दें। ट्रायल के लिए आंगन कुछ नहीं लेता।',request:'ट्रायल का अनुरोध करें',
+trialsTitle:'ट्रायल',noTrial:'अभी कोई ट्रायल बुक नहीं।',sampleTrial:'नमूना ट्रायल दिखाएं',t1:'अनुरोध भेजा',t1s:'हम {name} से पूछकर एक दिन में बताएंगे।',t2:'{name} ने हां कहा',t2s:'हम उनके साथ दिन पक्का कर रहे हैं।',t3:'ट्रायल पक्का',t3s:'अब उनका नंबर और आपका पता एक-दूसरे को दिख रहा है।',t4:'ट्रायल दिन पूरा',t4s:'बताएं कैसा रहा।',herNum:'उनका नंबर',safety:'ट्रायल के दिन',emerg:'आपातकाल',childline:'चाइल्डलाइन',next:'प्रोटोटाइप: अगला चरण',howWent:'कैसा रहा?',hire:'{name} को रखें',notThis:'इस बार नहीं',cancel:'ट्रायल रद्द करें',
+hireSub:'अनुबंध और मासिक प्लान',agreement:'अनुबंध',sal:'वेतन',hours:'समय',weekdays:'सोम से शुक्र',leave:'सवेतन छुट्टी',leaveV:'महीने में 2 दिन',notice:'नोटिस',noticeV:'2 हफ़्ते',employer:'आप {name} के नियोक्ता हैं। प्लान में भुगतान और कागज़ी काम हम संभालते हैं।',choosePlan:'प्लान चुनें',payroll:'पेरोल',payrollD:'वेतन भुगतान, हाज़िरी, छुट्टी और पेस्लिप',member:'मेंबरशिप',memberD:'पेरोल का सब कुछ, साथ में उनकी छुट्टी पर बैकअप नैनी और बात न बने तो दूसरी नैनी',mo:'{v} महीना',switchNote:'आप हर महीने प्लान बदल सकते हैं।',matchFee:'मैचिंग फ़ीस, एक बार',gst:'हमारी फ़ीस पर जीएसटी',due:'पहले महीने के लिए',accept:'स्वीकार करें',noPay:'नमूना कीमतें। इस ऐप में अभी कोई भुगतान नहीं होता। पहले महीने के लिए हम आपको फ़ोन करेंगे।',doneMsg:'पक्का हो गया। पहले महीने के भुगतान के लिए हम एक दिन में फ़ोन करेंगे।',
+accTitle:'अकाउंट',loggedAs:'लॉग इन नंबर',notLogged:'लॉग इन नहीं',login:'लॉग इन करें',lang:'भाषा',famDet:'परिवार की जानकारी',edit:'बदलें',notSet:'अभी नहीं जोड़ी',consents:'आपकी सहमतियां',cc1:'अकाउंट और लॉग इन',cc1s:'ऐप चलाने के लिए ज़रूरी',cc2:'मैचिंग के लिए परिवार की जानकारी',cc3:'व्हाट्सऐप पर अपडेट',del:'मेरा अकाउंट मिटाएं',delSub:'आपका नंबर, परिवार की जानकारी, शॉर्टलिस्ट और ट्रायल हट जाएंगे। यह वापस नहीं होगा।',delYes:'सब मिटाएं',keep:'अकाउंट रखें',deleted:'आपका अकाउंट मिट गया।',logout:'लॉग आउट',screens:'सभी स्क्रीन (प्रोटोटाइप)',back:'वापस',find:'खोजें',trials:'ट्रायल'
+}};
+const MON={en:['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],hi:['जन','फ़र','मार्च','अप्रै','मई','जून','जुला','अग','सितं','अक्टू','नवं','दिसं']};
+const DAY={en:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],hi:['रवि','सोम','मंगल','बुध','गुरु','शुक्र','शनि']};
+const LANGS={kn:{en:'Kannada',hi:'कन्नड़'},hi:{en:'Hindi',hi:'हिन्दी'},en:{en:'English',hi:'अंग्रेज़ी'},ta:{en:'Tamil',hi:'तमिल'},te:{en:'Telugu',hi:'तेलुगु'},ml:{en:'Malayalam',hi:'मलयालम'},ur:{en:'Urdu',hi:'उर्दू'}};
+const AREAS={'560102':{en:'HSR Layout',hi:'एचएसआर लेआउट'},'560034':{en:'Koramangala',hi:'कोरमंगला'},'560038':{en:'Indiranagar',hi:'इंदिरानगर'}};
+const PICK=[['560102','HSR Layout'],['560034','Koramangala'],['560038','Indiranagar'],['560066','Whitefield']];
+const SAYS={calm:{en:'Settles babies calmly',hi:'बच्चों को शांति से सुलाती हैं'},msg:{en:'Keeps you posted through the day',hi:'दिन भर खबर देती रहती हैं'},food:{en:'Cooks fresh food for the child',hi:'बच्चे के लिए ताज़ा खाना बनाती हैं'},play:{en:'Plays and reads with toddlers',hi:'छोटे बच्चों के साथ खेलती और पढ़ती हैं'},time:{en:'Always on time',hi:'हमेशा समय पर आती हैं'}};
+const NANNIES=[
+{id:'lakshmi',name:'Lakshmi M.',ini:'LM',pin:'560102',yrs:9,langs:['kn','hi','ta'],mode:'out',sal:[16000,18000],nb:true,fams:3,ph:'+91 98450 31276',
+ checks:[['id','v',[12,5]],['police','v',[28,5]],['aid','t',[20,5]],['ref','r',3]],says:[['calm',3],['msg',2],['food',1]],
+ quote:{en:'“Our daughter was asleep by one every afternoon, with no crying at all.”',hi:'“हमारी बेटी हर दोपहर एक बजे तक बिना रोए सो जाती थी।”'},qwho:{en:'A family she worked with for 4 years, called in June.',hi:'जिस परिवार के साथ उन्होंने 4 साल काम किया, जून में बात हुई।'},
+ bio:{en:'I have looked after babies since 2017, most recently twins in HSR for four years. I keep a simple diary of feeds and naps for parents.',hi:'मैं 2017 से छोटे बच्चों की देखभाल कर रही हूँ, पिछले चार साल एचएसआर में जुड़वां बच्चों की। मैं माता-पिता के लिए दूध और नींद की छोटी डायरी रखती हूँ।'}},
+{id:'sunita',name:'Sunita R.',ini:'SR',pin:'560102',yrs:12,langs:['hi','te'],mode:'in',sal:[18000,22000],nb:true,fams:4,ph:'+91 99860 47120',
+ checks:[['id','v',[2,4]],['police','v',[21,4]],['aid','t',[9,5]],['ref','r',4]],says:[['calm',5],['time',4]],
+ quote:{en:'“She handled night feeds for our newborn so we could sleep. We trusted her completely.”',hi:'“वे हमारे नवजात को रात में दूध पिलाती थीं ताकि हम सो सकें। हमें उन पर पूरा भरोसा था।”'},qwho:{en:'A family she lived with for 3 years, called in April.',hi:'जिस परिवार के साथ वे 3 साल रहीं, अप्रैल में बात हुई।'},
+ bio:{en:'Twelve years as a live-in nanny, mostly with newborns. I am comfortable with night feeds and baby massage.',hi:'बारह साल से साथ रहकर नैनी का काम, ज़्यादातर नवजात बच्चों के साथ। रात में दूध पिलाना और बच्चे की मालिश मुझे आती है।'}},
+{id:'farzana',name:'Farzana K.',ini:'FK',pin:'560034',yrs:6,langs:['hi','ur','en'],mode:'either',sal:[15000,17000],nb:false,fams:2,ph:'+91 97401 88235',
+ checks:[['id','v',[3,6]],['police','v',[19,6]],['aid','t',[2,7]],['ref','r',2]],says:[['play',2],['time',2]],
+ quote:{en:'“He started asking for books every evening because of her.”',hi:'“उनकी वजह से वह हर शाम किताबें मांगने लगा।”'},qwho:{en:'A family she worked with for 2 years, called in July.',hi:'जिस परिवार के साथ उन्होंने 2 साल काम किया, जुलाई में बात हुई।'},
+ bio:{en:'I worked with two families in Koramangala, with toddlers from one to four. I like reading picture books with children in English and Hindi.',hi:'मैंने कोरमंगला में दो परिवारों के साथ एक से चार साल के बच्चों की देखभाल की। मुझे बच्चों के साथ अंग्रेज़ी और हिन्दी में चित्र वाली किताबें पढ़ना पसंद है।'}},
+{id:'mary',name:'Mary J.',ini:'MJ',pin:'560038',yrs:7,langs:['ml','en','hi'],mode:'out',sal:[16000,19000],nb:true,fams:3,ph:'+91 98804 12657',
+ checks:[['id','v',[14,6]],['police','v',[30,6]],['aid','t',[11,6]],['ref','r',2]],says:[['msg',3],['play',1]],
+ quote:{en:'“We got a photo and a short note after every nap. It made going back to work easier.”',hi:'“हर झपकी के बाद फ़ोटो और छोटा संदेश आता था। इससे काम पर लौटना आसान हुआ।”'},qwho:{en:'A family she worked with for 3 years, called in June.',hi:'जिस परिवार के साथ उन्होंने 3 साल काम किया, जून में बात हुई।'},
+ bio:{en:'Seven years with families in Indiranagar and Domlur. I trained in infant first aid this year and I am happy to cook simple meals for the child.',hi:'इंदिरानगर और डोमलूर में परिवारों के साथ सात साल। इस साल शिशु प्राथमिक चिकित्सा सीखी, और बच्चे के लिए सादा खाना बना सकती हूँ।'}},
+{id:'deepa',name:'Deepa S.',ini:'DS',pin:'560038',yrs:2,langs:['kn','en'],mode:'out',sal:[13000,15000],nb:false,fams:1,ph:'+91 90084 55319',
+ checks:[['id','v',[22,7]],['police','p'],['aid','p'],['ref','r',1]],says:[],
+ bio:{en:'I looked after my neighbour’s son for two years while finishing my studies. I want to work with toddlers full time.',hi:'पढ़ाई के साथ मैंने दो साल पड़ोसी के बेटे की देखभाल की। अब मैं छोटे बच्चों के साथ पूरे समय काम करना चाहती हूँ।'}}];
+const SCREENS=[['welcome','Welcome and language'],['location','Location check'],['waitlist','Waitlist'],['home','Home'],['nanny-lakshmi','Nanny profile'],['login','Phone login'],['family','Family details'],['shortlist','Shortlist'],['invite','Invite partner'],['compare','Compare'],['share','Share with family'],['trial-lakshmi','Trial request'],['trials','Trial status'],['kit','Trial-day kit'],['hire','Hire and plan'],['account','Account']];
+const PRICE={payroll:999,member:1999,match:2999};
+const PV={lakshmi:'yes',sunita:'maybe',farzana:'no',mary:'maybe',deepa:'maybe'};
+const DEF=()=>({lang:'en',pin:'',area:'560102',authed:false,phone:'',sent:false,family:null,fd:null,list:[],trial:null,td:null,f:'all',after:null,c2:true,c3:false,wait:false,plan:'member',hired:null,q:null,del:false,err:null,partner:null,mv:{},pv:{},kit:[],cmp:[]});
+let S=DEF();
+try{S=Object.assign(DEF(),JSON.parse(localStorage.getItem('aangan-proto')||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem('aangan-proto',JSON.stringify(S))}catch(e){}};
+const t=(k,v={})=>(T[S.lang][k]??T.en[k]??k).replace(/\{(\w+)\}/g,(_,x)=>v[x]??'');
+const L=o=>o[S.lang]??o.en;
+const N=id=>NANNIES.find(n=>n.id===id)||NANNIES[0];
+const inr=n=>'₹'+n.toLocaleString('en-IN');
+const fd=d=>d[0]+' '+MON[S.lang][d[1]];
+const fh=h=>S.lang==='hi'?(h<12?'सुबह '+h:h<16?'दोपहर '+(h>12?h-12:12):'शाम '+(h-12)):(h<12?h+' am':h===12?'12 pm':(h-12)+' pm');
+const err=k=>S.err===k?`<p class="err"><i class="ph ph-warning-circle"></i>${t(k)}</p>`:'';
+const hd=(title,sub,back)=>`<header class="hd">${back?`<a class="bk" href="#${back}" aria-label="${t('back')}"><i class="ph ph-arrow-left"></i></a>`:''}<div><h1>${title}</h1>${sub?`<p class="sub">${sub}</p>`:''}</div></header>`;
+const modeT=m=>t(m);
+const lg=a=>a.map(k=>L(LANGS[k])).join(', ');
+const stage=n=>n>=5?3:n>=2?2:1;
+const now=new Date();
+const days=()=>{const o=[];for(let i=1;o.length<6;i++){const d=new Date(now.getFullYear(),now.getMonth(),now.getDate()+i);if(d.getDay())o.push(d)}return o};
+const dk=d=>d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();
+const dlabel=k=>{const [y,m,dd]=k.split('-').map(Number);const d=new Date(y,m-1,dd);return DAY[S.lang][d.getDay()]+', '+dd+' '+MON[S.lang][m-1]};
+const heart=n=>{const on=S.list.includes(n.id);return `<button class="sl ${on?'on':''}" data-act="heart" data-id="${n.id}" aria-pressed="${on}"><i class="${on?'ph-fill':'ph'} ph-heart" aria-hidden="true"></i>${on?t('shortlisted'):t('shortlist')}</button>`};
+const P=()=>esc(S.partner?.name||'');
+const both=()=>S.list.filter(id=>S.mv[id]==='yes'&&S.pv[id]==='yes');
+const names=ids=>{const n=ids.map(id=>N(id).name),a=S.lang==='hi'?' और ':' and ';return n.length<3?n.join(a):n.slice(0,-1).join(', ')+a+n.at(-1)};
+const ban=()=>{const p=P(),b=both(),un=S.list.filter(id=>!S.pv[id]);
+ const cta=(href,label,ext)=>`<a class="cta" href="${href}"${ext?' target="_blank" rel="noopener"':''}>${label}<i class="ph ph-arrow-right"></i></a>`;
+ const B=(ic,ti,bo,c='')=>`<section class="banner"><div><h2>${ti}</h2>${bo?`<p>${bo}</p>`:''}</div><i class="ph ph-${ic}" aria-hidden="true"></i>${c}</section>`;
+ // banner follows where the couple is in the journey (home_sections.audience in the real app)
+ if(S.hired)return B('sun-horizon',t('wkT'),t('wkB'));
+ if(S.trial&&S.trial.stage>=3)return B('backpack',t('kitT'),t('kitB'),cta('#kit',t('kitC')));
+ if(b.length)return B('heart',t('bothT',{name:N(b[0]).name}),t('bothB'),cta('#trial-'+b[0],t('bookTrial')));
+ if(S.list.length&&!S.partner)return B('users',t('apT'),t('apB'),cta('#invite',t('apC')));
+ if(S.list.length&&!S.partner.joined)return B('hourglass-medium',t('waitT',{p}),t('waitB'));
+ if(un.length)return B('eye',t('unseenT',{p,names:names(un)}),t('unseenB'),cta('https://wa.me/?text='+encodeURIComponent(t('waRemind',{names:names(un)})),t('remind'),1));
+ return B('hand-heart',t('hwT'),'',`<div class="steps">${[['magnifying-glass','hw1'],['users','hw2'],['calendar-check','hw3'],['handshake','hw4']].map(([ic,k])=>`<div><i class="ph ph-${ic}"></i>${t(k)}</div>`).join('')}</div>`)};
+const evid=()=>{const n=NANNIES.filter(x=>x.says.length).sort((a,b)=>((b.pin===S.area)-(a.pin===S.area))||(b.says[0][1]-a.says[0][1]))[0],c=n.says[0];
+ const m=NANNIES.find(x=>x.pin===S.area&&x.checks[1][1]==='v'&&x.id!==n.id)||NANNIES.find(x=>x.checks[1][1]==='v');
+ return `<div class="ev"><a href="#nanny-${n.id}"><b>${c[1]===1?t('fam1'):t('fam',{n:c[1]})}</b><span>${t('evB',{name:n.name,say:L(SAYS[c[0]]).toLowerCase()})}</span><em>${t('seeProfile')}<i class="ph ph-arrow-right" aria-hidden="true"></i></em></a><a href="#nanny-${m.id}"><b>${fd(m.checks[1][2])}</b><span>${t('evP',{name:m.name})}</span><em>${t('seeProfile')}<i class="ph ph-arrow-right" aria-hidden="true"></i></em></a></div>`};
+const verdict=n=>{if(!S.list.includes(n.id))return '';const my=S.mv[n.id],pv=S.pv[n.id],p=P();
+ return `<p class="lb" style="margin-top:0">${t('yourV')}</p><div class="seg">${['yes','maybe','no'].map(v=>`<button class="opt ${my===v?'on':''}" data-act="vote" data-id="${n.id}" data-v="${v}" aria-pressed="${my===v}">${t('v_'+v)}</button>`).join('')}</div>
+<p class="pv">${my==='yes'&&pv==='yes'?`<span class="chip v"><i class="ph-fill ph-heart"></i>${t('bothLike')}</span>`:S.partner?.joined?(pv?`<i class="ph ph-user"></i>${t('pSaid',{p,v:t('v_'+pv)})}`:`<i class="ph ph-eye-slash"></i>${t('pNotSeen',{p})}`):`<a class="link" href="#invite">${t('addP')}</a>`}</p>`};
+const chip=c=>{const [k,s,d]=c;
+  if(s==='v')return `<span class="chip v"><i class="ph ph-check"></i>${t('verified',{d:fd(d)})}</span>`;
+  if(s==='t')return `<span class="chip v"><i class="ph ph-check"></i>${t('trained',{d:fd(d)})}</span>`;
+  if(s==='r')return `<span class="chip r"><i class="ph ph-phone"></i>${t('refs',{n:d})}</span>`;
+  return `<span class="chip o"><i class="ph ph-hourglass-medium"></i>${t('inprog')}</span>`};
+const card=(n,sl)=>`<article class="card"><div class="who"><span class="av" aria-hidden="true">${n.ini}</span><div><h3><a href="#nanny-${n.id}">${n.name}</a></h3><p class="sub">${L(AREAS[n.pin])}</p></div></div>
+<span class="tag">${t('sample')}</span>
+<dl class="rows"><div><dt>${t('checks')}</dt><dd>${n.checks.filter(c=>c[1]!=='p').map(c=>t('s_'+c[0])).join(', ')}</dd></div><div><dt>${t('exp')}</dt><dd>${t('yrs',{n:n.yrs})}</dd></div><div><dt>${t('langs')}</dt><dd>${lg(n.langs)}</dd></div><div><dt>${t('salary')}</dt><dd class="num">${t('rng',{a:inr(n.sal[0]),b:inr(n.sal[1])})}</dd></div><div><dt>${t('work')}</dt><dd>${modeT(n.mode)}</dd></div></dl>
+${sl==='sl'?`<div style="margin-bottom:16px">${verdict(n)}</div>`:''}<div class="two">${sl==='sl'&&both().includes(n.id)?`<a class="btn" href="#trial-${n.id}">${t('bookTrial')}</a>`:`<a class="btn ghost" href="#nanny-${n.id}">${t('seeProfile')}</a>`}${heart(n)}</div></article>`;
+const SECTIONS=[
+ {type:'banner',sort:1,payload:{}},
+ {type:'nanny_list',sort:2,payload:{from:0,to:2}},
+ {type:'evidence',sort:3,payload:{}},
+ {type:'carousel',sort:4,payload:{items:[['calendar-check','c1'],['file-text','c2'],['users-three','c3']]}},
+ {type:'nanny_list',sort:5,payload:{from:2,to:99}},
+ {type:'trust_strip',sort:6,payload:{items:[['identification-card','tr1'],['shield-check','tr2'],['first-aid','tr3'],['phone-call','tr4']]}},
+ {type:'festive_icons',sort:7,payload:{}}];
+const R={
+welcome:()=>`<section class="hero"><div class="mark" aria-hidden="true"><span></span></div><div class="word">aangan</div><p>${t('tagline')}</p></section>
+<h2>${t('chooseLang')}</h2><div class="langs">${['en','hi'].map(l=>`<button class="opt ${S.lang===l?'on':''}" data-act="lang" data-v="${l}" aria-pressed="${S.lang===l}">${l==='en'?'English':'हिन्दी'}</button>`).join('')}</div>
+<p class="note">${t('changeLater')}</p><a class="btn" href="#location">${t('continue')}</a>`,
+location:()=>`${hd(t('whereTitle'),t('whereSub'),'welcome')}<form id="pinf" novalidate>${srch(t('areaL'))}
+<p class="lb">${t('orPick')}</p><div class="opts">${PICK.map(([p,n])=>`<button type="button" class="opt ${S.pin===p?'on':''}" data-act="area" data-v="${p}">${AREAS[p]?L(AREAS[p]):n}</button>`).join('')}</div>
+<div class="bar"><button class="btn">${t('check')}</button></div></form>`,
+waitlist:()=>{const p=esc(S.pin&&!AREAS[S.pin]?S.pin:t('thatArea'));return `${hd(t('notYet',{pin:p}),'', 'location')}<div class="card"><p>${t('waitSub')}</p></div>
+${S.wait?`<div class="ok"><i class="ph-fill ph-check-circle"></i><p>${t('onList',{pin:p})}</p></div><button class="link" data-act="go" data-v="location">${t('tryOther')}</button>`:
+`<form id="waitf" novalidate><label for="wph">${t('phoneOpt')}</label><input id="wph" name="ph" inputmode="tel" autocomplete="tel-national" maxlength="10">${err('phoneErr')}<div class="bar"><button class="btn">${t('joinWait')}</button></div></form><button class="link" data-act="go" data-v="location">${t('tryOther')}</button>`}`},
+home:()=>{const fs=['all','out','in','f_infant'];
+ const list=NANNIES.filter(n=>S.f==='all'||(S.f==='out'&&n.mode!=='in')||(S.f==='in'&&n.mode!=='out')||(S.f==='f_infant'&&n.nb)).sort((a,b)=>(b.pin===S.area)-(a.pin===S.area));
+ const SEC={
+  banner:ban,evidence:evid,
+  nanny_list:p=>p.from===0?`<div class="fl" role="group">${fs.map(f=>`<button class="opt ${S.f===f?'on':''}" data-act="f" data-v="${f}" aria-pressed="${S.f===f}">${f==='all'?t('f_all'):t(f)}</button>`).join('')}</div>${list.length?list.slice(0,2).map(card).join(''):`<div class="empty"><i class="ph ph-magnifying-glass"></i><p>${t('noMatch')}</p><button class="btn ghost" data-act="f" data-v="all">${t('clear')}</button></div>`}`:list.slice(2).map(card).join(''),
+  carousel:p=>`<div class="car">${p.items.map(([ic,k])=>`<div><i class="ph ph-${ic}"></i><h3>${t(k+'T')}</h3><p>${t(k+'B')}</p></div>`).join('')}</div>`,
+  trust_strip:p=>`<section class="card" id="trust"><h2>${t('trustT')}</h2><div class="trust">${p.items.map(([ic,k])=>`<div><i class="ph ph-${ic}"></i>${t(k)}</div>`).join('')}</div></section>`};
+ // home_sections rows: one component per type, unknown types skipped so old APKs never crash
+ return `<div class="top"><button class="pill" data-act="go" data-v="location" aria-label="${t('change')}"><i class="ph-fill ph-map-pin" aria-hidden="true"></i>${L(AREAS[S.area]||AREAS['560102'])}<i class="ph ph-caret-down" aria-hidden="true"></i></button><div class="lsw" role="group" aria-label="${t('lang')}">${['en','hi'].map(l=>`<button class="${S.lang===l?'on':''}" data-act="lang" data-v="${l}" aria-pressed="${S.lang===l}" lang="${l}">${l==='en'?'EN':'हि'}</button>`).join('')}</div></div><h1 style="margin:16px 0 18px">${t('homeT')}</h1>
+ ${SECTIONS.sort((a,b)=>a.sort-b.sort).map(s=>SEC[s.type]?SEC[s.type](s.payload):'').join('')}<p class="note">${t('sampleNote')}</p>`},
+nanny:id=>{const n=N(id);const sv=S.list.includes(n.id);return `${hd(n.name,`${L(AREAS[n.pin])}. ${t('yrs',{n:n.yrs})}`,'home')}<span class="tag" style="margin:0 0 14px">${t('sample')}</span>
+${sv?`<section class="card">${verdict(n)}</section>`:''}
+<section class="card"><h2>${t('wechecked')}</h2>${n.checks.map(c=>`<div class="ck"><span>${t('ck_'+c[0])}</span>${chip(c)}</div>`).join('')}</section>
+<section class="card"><h2>${t('famSay')}</h2>${n.says.length?`<p class="sub" style="margin-bottom:6px">${t('calledNote')}</p>${n.says.map(([k,c],i)=>{const row=`<span>${L(SAYS[k])}</span><span class="stg" role="img" aria-label="${t('st_'+stage(c))}">${[1,2,3].map(x=>`<b class="${x<=stage(c)?'f':''}"></b>`).join('')}</span><span class="chip f"><i class="ph ph-users-three"></i>${c===1?t('fam1'):t('fam',{n:c})}</span>`;
+ return (i===0?`<button class="say" data-act="q" data-v="${n.id}${i}" aria-expanded="${S.q===n.id+i}">${row}<i class="ph ph-caret-${S.q===n.id+i?'up':'down'}" aria-hidden="true"></i></button>`:`<div class="say">${row}</div>`)+(S.q===n.id+i&&i===0?`<div class="quote"><p>${L(n.quote)}</p><p class="sub">${L(n.qwho)}</p></div>`:'')}).join('')}`:`<p class="sub">${t('noReports')}</p>`}</section>
+<section class="card"><h2>${t('work')}</h2><dl class="rows" style="margin:0"><div><dt>${t('exp')}</dt><dd>${t('yrs',{n:n.yrs})}</dd></div><div><dt>${t('prevFam')}</dt><dd>${n.fams}</dd></div><div><dt>${t('ages')}</dt><dd>${n.nb?t('nb'):t('older')}</dd></div><div><dt>${t('work')}</dt><dd>${modeT(n.mode)}</dd></div><div><dt>${t('langs')}</dt><dd>${lg(n.langs)}</dd></div><div><dt>${t('salary')}</dt><dd class="num">${t('rng',{a:inr(n.sal[0]),b:inr(n.sal[1])})}</dd></div></dl></section>
+<section class="card"><h2>${t('inWords')}</h2><p>${L(n.bio)}</p></section>
+<div class="bar">${heart(n)}<button class="btn" data-act="book" data-id="${n.id}">${t('bookTrial')}</button></div>`},
+login:()=>`${hd(t('otpTitle'),t('otpWhy'),'home')}<form id="loginf" novalidate>${!S.sent?`<label for="ph">${t('phone')}</label><div style="display:flex;gap:8px"><input value="+91" disabled style="width:72px;flex:none" aria-label="+91"><input id="ph" name="ph" inputmode="tel" autocomplete="tel-national" maxlength="10" value="${esc(S.phone)}"></div>${err('phoneErr')}
+<label class="chk"><input type="checkbox" name="agree" id="agree"><span>${t('agree')}</span></label>${err('agreeErr')}<p class="note">${t('demoNote')}</p><div class="bar"><button class="btn">${t('sendCode')}</button></div>`:
+`<label for="code">${t('codeSent',{p:esc(S.phone)})}</label><input id="code" name="code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" style="letter-spacing:.4em;font-size:24px">${err('codeErr')}<button type="button" class="link" data-act="editnum">${t('editNum')}</button><p class="note">${t('demoNote')}</p><div class="bar"><button class="btn">${t('verify')}</button></div>`}</form>`,
+family:()=>{if(!S.fd)S.fd=S.family?JSON.parse(JSON.stringify(S.family)):{kids:[{m:now.getMonth(),y:now.getFullYear()-1}],from:9,to:19,mode:'out',langs:['hi','en'],ok:false};const f=S.fd;
+ const yrs=[0,1,2,3,4,5,6].map(i=>now.getFullYear()-i);
+ const age=k=>{const m=(now.getFullYear()-k.y)*12+now.getMonth()-k.m;return m<12?t('under1'):t('ageN',{n:Math.floor(m/12)})};
+ return `${hd(t('famTitle'),t('famSub'),'home')}<form id="famf" novalidate>${f.kids.map((k,i)=>`<p class="lb">${t('child',{n:i+1})} <span class="sub">(${age(k)})</span></p><div class="two"><label class="mini">${t('month')}<select name="km${i}">${MON[S.lang].map((m,j)=>`<option value="${j}" ${j===k.m?'selected':''}>${m}</option>`).join('')}</select></label><label class="mini">${t('year')}<select name="ky${i}">${yrs.map(y=>`<option ${y===k.y?'selected':''}>${y}</option>`).join('')}</select></label></div>${i?`<button type="button" class="link" data-act="rmkid" data-v="${i}">${t('remove')}</button>`:''}`).join('')}
+<button type="button" class="link" data-act="addkid"><i class="ph ph-plus"></i> ${t('addChild')}</button>
+<p class="lb">${t('hoursQ')}</p><div class="two"><label class="mini">${t('start')}<select name="from">${[7,8,9,10,11].map(h=>`<option value="${h}" ${h===f.from?'selected':''}>${fh(h)}</option>`).join('')}</select></label><label class="mini">${t('end')}<select name="to">${[17,18,19,20,21].map(h=>`<option value="${h}" ${h===f.to?'selected':''}>${fh(h)}</option>`).join('')}</select></label></div>
+<p class="lb">${t('modeQ')}</p><div class="opts">${['out','in','either'].map(m=>`<button type="button" class="opt ${f.mode===m?'on':''}" data-act="mode" data-v="${m}" aria-pressed="${f.mode===m}">${t(m)}</button>`).join('')}</div>
+<p class="lb">${t('langQ')}</p><div class="opts">${Object.keys(LANGS).map(k=>`<button type="button" class="opt ${f.langs.includes(k)?'on':''}" data-act="lng" data-v="${k}" aria-pressed="${f.langs.includes(k)}">${L(LANGS[k])}</button>`).join('')}</div>
+<label class="chk"><input type="checkbox" name="ok" ${f.ok?'checked':''}><span>${t('consentMatch')}</span></label>${err('consentErr')}<div class="bar"><button class="btn">${t('saveCont')}</button></div></form>`},
+shortlist:()=>{const l=NANNIES.filter(n=>S.list.includes(n.id));return `${hd(t('slTitle'))}${l.length?`<div class="acts"><a class="btn ghost" href="#compare"><i class="ph ph-scales"></i>${t('compare')}</a><a class="btn ghost" href="#share"><i class="ph ph-share-network"></i>${t('shareFam')}</a></div>
+${S.partner?.joined&&l.some(n=>!S.pv[n.id])?`<button class="demo" data-act="pvotes"><i class="ph ph-flask" aria-hidden="true"></i>${t('pVotes',{p:P()})}</button>`:''}${l.map(n=>card(n,'sl')).join('')}`:`<div class="empty"><i class="ph ph-heart"></i><p>${t('slEmpty')}</p><a class="btn" href="#home">${t('browse')}</a></div>`}`},
+trial:id=>{const n=N(id);if(!S.td||S.td.id!==n.id)S.td={id:n.id,day:dk(days()[0]),slot:'full',addr:''};const d=S.td;
+ return `${hd(t('trialTitle',{name:n.name}),L(AREAS[n.pin]),'nanny-'+n.id)}<form id="trialf" novalidate><p class="lb" style="margin-top:0">${t('pickDay')}</p><div class="opts">${days().map(x=>`<button type="button" class="opt ${d.day===dk(x)?'on':''}" data-act="day" data-v="${dk(x)}">${dlabel(dk(x))}</button>`).join('')}</div>
+<p class="lb">${t('pickSlot')}</p><div class="opts">${['full','half'].map(s=>`<button type="button" class="opt ${d.slot===s?'on':''}" data-act="slot" data-v="${s}">${t(s)}</button>`).join('')}</div>
+${d.loc?`<p class="lb">${t('addr')}</p><div class="picked"><i class="ph-fill ph-map-pin" aria-hidden="true"></i><div><b>${esc(d.loc.t)}</b><span class="sub">DIGIPIN <span class="num">${fmt(d.loc.d)}</span></span><a href="https://www.google.com/maps/search/?api=1&amp;query=${d.loc.lat.toFixed(6)},${d.loc.lon.toFixed(6)}" target="_blank" rel="noopener">${t('map')} <i class="ph ph-arrow-up-right" aria-hidden="true"></i></a></div><button type="button" class="opt" data-act="unloc">${t('chg')}</button></div>`:srch(t('addr'))}${err('locErr')}
+<label for="addr">${t('flat')}</label><input id="addr" name="addr" autocomplete="address-line1" value="${esc(d.addr)}" aria-describedby="addrh"><p class="help" id="addrh">${t('addrHelp')}</p>${err('addrErr')}
+<div class="card" style="margin-top:18px"><div class="sum"><div><span>${t('trialPay',{name:n.name})}</span><b class="num">${inr(d.slot==='full'?800:450)}</b></div></div><p class="sub">${t('payNote')}</p></div>
+<p class="help">${t('nextInfo',{name:n.name})}</p><div class="bar"><button class="btn">${t('request')}</button></div></form>`},
+trials:()=>{const tr=S.trial;if(!tr)return `${hd(t('trialsTitle'))}<div class="empty"><i class="ph ph-calendar-blank"></i><p>${t('noTrial')}</p><a class="btn" href="#home">${t('browse')}</a><button class="demo" data-act="demo" style="margin-top:16px"><i class="ph ph-flask" aria-hidden="true"></i>${t('sampleTrial')}</button></div>`;
+ const n=N(tr.id),st=tr.stage,steps=[[t('t1'),t('t1s',{name:n.name})],[t('t2',{name:n.name}),t('t2s')],[t('t3'),S.partner?.joined?t('t3sb',{p:P()}):t('t3s')],[t('t4'),t('t4s')]];
+ return `${hd(t('trialsTitle'))}<section class="card"><div class="who"><span class="av" aria-hidden="true">${n.ini}</span><div><h3><a href="#nanny-${n.id}" style="color:inherit">${n.name}</a></h3><p class="sub">${dlabel(tr.day)}. ${t(tr.slot)}</p></div></div></section>
+<section class="card"><ol class="tl">${steps.map(([a,b],i)=>`<li class="${i+1<st?'done':i+1===st?'now':''}"><span class="dot">${i+1<st?'<i class="ph ph-check"></i>':''}</span><div><h3>${a}</h3>${i+1===st?`<p>${b}</p>`:''}</div></li>`).join('')}</ol></section>
+${st>=3?`<section class="card"><dl class="rows" style="margin:0"><div><dt>${t('herNum')}</dt><dd class="num big">${n.ph}</dd></div><div><dt>${t('addr')}</dt><dd>${esc(tr.addr)}${tr.loc?`, ${esc(tr.loc.t)}<br><span class="sub">DIGIPIN <span class="num">${fmt(tr.loc.d)}</span></span>`:''}</dd></div></dl></section>
+<section class="safe"><h3><i class="ph ph-siren"></i>${t('safety')}</h3><dl class="rows"><div><dt>${t('emerg')}</dt><dd class="big">112</dd></div><div><dt>${t('childline')}</dt><dd class="big">1098</dd></div></dl></section><a class="btn ghost" href="#kit" style="margin-bottom:24px"><i class="ph ph-backpack"></i>${t('kitC')}</a>`:''}
+${st>=4?`<h2>${t('howWent')}</h2><div style="display:grid;gap:10px"><a class="btn" href="#hire">${t('hire',{name:n.name})}</a><button class="btn ghost" data-act="clear">${t('notThis')}</button></div>`:
+`<button class="demo" data-act="next"><i class="ph ph-flask" aria-hidden="true"></i>${t('next')}</button>${st<3?`<button class="link" data-act="clear">${t('cancel')}</button>`:''}`}`},
+hire:()=>{const n=N(S.trial?.id||'lakshmi'),sal=Math.round((n.sal[0]+n.sal[1])/2/500)*500,P=PRICE[S.plan],gst=Math.round((P+PRICE.match)*0.18),f=S.family;
+ return `${hd(t('hire',{name:n.name}),t('hireSub'),'trials')}<section class="card"><h2>${t('agreement')}</h2><dl class="rows"><div><dt>${t('sal')}</dt><dd class="num">${t('mo',{v:inr(sal)})}</dd></div><div><dt>${t('hours')}</dt><dd>${t('weekdays')}, ${fh(f?f.from:9)} ${t('to')} ${fh(f?f.to:19)}</dd></div><div><dt>${t('leave')}</dt><dd>${t('leaveV')}</dd></div><div><dt>${t('notice')}</dt><dd>${t('noticeV')}</dd></div></dl><p class="sub">${t('employer',{name:n.name})}</p></section>
+<h2>${t('choosePlan')}</h2>${['payroll','member'].map(p=>`<button class="plan ${S.plan===p?'on':''}" data-act="plan" data-v="${p}" aria-pressed="${S.plan===p}"><span class="top"><i class="ph${S.plan===p?'-fill ph-radio-button':' ph-circle'}"></i><b>${t(p)}</b><span class="num">${t('mo',{v:inr(PRICE[p])})}</span></span><p>${t(p+'D')}</p></button>`).join('')}<p class="note">${t('switchNote')}</p>
+<section class="card sum"><div><span>${t('sal')}</span><span class="num">${inr(sal)}</span></div><div><span>${t(S.plan)}</span><span class="num">${inr(P)}</span></div><div><span>${t('matchFee')}</span><span class="num">${inr(PRICE.match)}</span></div><div><span>${t('gst')}</span><span class="num">${inr(gst)}</span></div><div class="tot"><span>${t('due')}</span><span class="num">${inr(sal+P+PRICE.match+gst)}</span></div></section>
+<p class="note">${t('noPay')}</p>${S.hired===n.id?`<div class="ok"><i class="ph-fill ph-check-circle"></i><p>${t('doneMsg')}</p></div>`:`<div class="bar"><button class="btn" data-act="accept" data-id="${n.id}">${t('accept')}</button></div>`}`},
+invite:()=>{const p=P();return `${hd(t('inT'),t('inS'),'account')}${S.partner?`<div class="ok"><i class="ph-fill ph-check-circle"></i><p>${S.partner.joined?t('joined',{p}):t('invSent',{p})}</p></div>${S.partner.joined?`<a class="btn" href="#shortlist" style="margin-top:16px">${t('slTitle')}</a>`:`<button class="demo" data-act="pjoin" style="margin-top:16px"><i class="ph ph-flask" aria-hidden="true"></i>${t('pJoin',{p})}</button>`}`:
+`<form id="invf" novalidate><label for="pn">${t('pName')}</label><input id="pn" name="pn" autocomplete="off" maxlength="30">${err('nameErr')}<label for="pp">${t('pPhone')}</label><div style="display:flex;gap:8px"><input value="+91" disabled style="width:72px;flex:none" aria-label="+91"><input id="pp" name="pp" inputmode="tel" maxlength="10"></div>${err('phoneErr')}<div class="bar"><button class="btn"><i class="ph ph-user-plus"></i>${t('sendInv')}</button></div></form>`}`},
+compare:()=>{const l=S.list;if(l.length<2)return `${hd(t('cmpT'),'','shortlist')}<div class="empty"><i class="ph ph-scales"></i><p>${t('cmpNeed')}</p><a class="btn" href="#home">${t('browse')}</a></div>`;
+ let c=S.cmp.filter(id=>l.includes(id));c=[...c,...l.filter(id=>!c.includes(id))].slice(0,2);S.cmp=c;const [a,b]=c.map(N);
+ const row=(lab,f)=>`<p class="lab">${lab}</p><div class="val">${f(a)}</div><div class="val">${f(b)}</div>`;
+ const v=x=>x?t('v_'+x):'-';
+ return `${hd(t('cmpT'),t('cmpS'),'shortlist')}<div class="opts" style="margin-bottom:16px">${l.map(id=>`<button class="opt ${c.includes(id)?'on':''}" data-act="cmp" data-v="${id}" aria-pressed="${c.includes(id)}">${N(id).name}</button>`).join('')}</div>
+<section class="card"><div class="cmp">${[a,b].map(n=>`<div><span class="av" aria-hidden="true">${n.ini}</span><h3><a href="#nanny-${n.id}" style="color:inherit">${n.name}</a></h3><p class="sub">${L(AREAS[n.pin])}</p></div>`).join('')}
+${row(t('verdicts'),n=>`${t('you')}: ${v(S.mv[n.id])}${S.partner?.joined?`<br>${P()}: ${v(S.pv[n.id])}`:''}`)}
+${row(t('checks'),n=>n.checks.filter(x=>x[1]!=='p').map(x=>t('s_'+x[0])).join(', '))}
+${row(t('topSay'),n=>n.says[0]?`${L(SAYS[n.says[0][0]])} (${n.says[0][1]})`:t('none'))}
+${row(t('exp'),n=>t('yrs',{n:n.yrs}))}${row(t('prevFam'),n=>n.fams)}${row(t('ages'),n=>n.nb?t('nb'):t('older'))}${row(t('work'),n=>modeT(n.mode))}${row(t('langs'),n=>lg(n.langs))}${row(t('salary'),n=>`<span class="num">${t('rng',{a:inr(n.sal[0]),b:inr(n.sal[1])})}</span>`)}</div></section>`},
+share:()=>{const l=NANNIES.filter(n=>S.list.includes(n.id));if(!l.length)return `${hd(t('shT'),'','shortlist')}<div class="empty"><i class="ph ph-share-network"></i><p>${t('slEmpty')}</p><a class="btn" href="#home">${t('browse')}</a></div>`;
+ const link='https://aangan.app/f/7KQ2',msg=t('waMsg',{names:names(l.map(n=>n.id)),link});
+ return `${hd(t('shT'),t('shS'),'shortlist')}<p class="lb" style="margin-top:0">${t('msg')}</p><div class="wa">${esc(msg)}</div><p class="note">${t('sampleLink')}</p>
+<div style="display:grid;gap:10px;margin-bottom:28px"><a class="btn" href="https://wa.me/?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener"><i class="ph ph-whatsapp-logo"></i>${t('wa')}</a><button class="btn ghost" data-act="copy" data-v="${link}"><i class="ph ph-copy"></i>${t('copy')}</button></div>
+<h2>${t('seeT')}</h2><p class="sub" style="margin-bottom:14px">${t('seeNote')}</p>${l.map(n=>`<article class="card"><div class="who"><span class="av" aria-hidden="true">${n.ini}</span><div><h3>${n.name}</h3><p class="sub">${L(AREAS[n.pin])}. ${t('yrs',{n:n.yrs})}</p></div></div><div class="opts" style="margin-top:14px">${n.checks.filter(x=>x[1]!=='p'&&x[1]!=='r').map(chip).join('')}${n.says[0]?`<span class="chip f"><i class="ph ph-users-three"></i>${n.says[0][1]===1?t('fam1'):t('fam',{n:n.says[0][1]})}</span>`:''}</div></article>`).join('')}`},
+kit:()=>{const n=N(S.trial?.id||'lakshmi'),sec=(h,ks)=>`<section class="card"><h2>${t(h)}</h2><ul class="kit">${ks.map(k=>`<li><label class="chk"><input type="checkbox" data-kit="${k}" ${S.kit.includes(k)?'checked':''}><span>${t(k)}</span></label></li>`).join('')}</ul></section>`;
+ return `${hd(t('kT'),t('kS',{name:n.name}),'trials')}${sec('kAsk',['ka1','ka2','ka3','ka4'])}${sec('kWatch',['kw1','kw2','kw3','kw4'])}${sec('kReady',['kr1','kr2','kr3','kr4'])}`},
+account:()=>`${hd(t('accTitle'))}<section class="card">${S.authed?`<p class="sub">${t('loggedAs')}</p><p class="big num">+91 ${esc(S.phone)}</p><button class="link" data-act="logout">${t('logout')}</button>`:`<p class="sub">${t('notLogged')}</p><button class="btn" data-act="go" data-v="login" style="margin-top:12px">${t('login')}</button>`}</section>
+<section class="card"><h2>${t('lang')}</h2><div class="langs" style="margin:0">${['en','hi'].map(l=>`<button class="opt ${S.lang===l?'on':''}" data-act="lang" data-v="${l}" aria-pressed="${S.lang===l}">${l==='en'?'English':'हिन्दी'}</button>`).join('')}</div></section>
+<section class="card"><div class="ck"><h2 style="margin:0">${t('famDet')}</h2><a class="link" href="#family">${t('edit')}</a></div><p class="sub">${S.family?S.family.kids.length+' / '+t(S.family.mode)+' / '+lg(S.family.langs):t('notSet')}</p><div class="ck" style="margin-top:8px"><span>${t('partner')}</span>${S.partner?`<a class="link" href="#invite">${P()}</a>`:`<a class="link" href="#invite">${t('apC')}</a>`}</div></section>
+<section class="card"><h2>${t('consents')}</h2><div class="tog"><span>${t('cc1')}<small>${t('cc1s')}</small></span><span class="sw on" aria-hidden="true"></span></div>${['c2','c3'].map(c=>`<button class="tog" data-act="tog" data-v="${c}" role="switch" aria-checked="${S[c]}"><span>${t('c'+c)}</span><span class="sw ${S[c]?'on':''}" aria-hidden="true"></span></button>`).join('')}</section>
+<section class="card"><h2>${t('yourData')}</h2><p class="sub">${t('delSub')}</p>${S.del?`<div style="display:grid;gap:10px;margin-top:14px"><button class="btn" data-act="delyes">${t('delYes')}</button><button class="btn ghost" data-act="delno">${t('keep')}</button></div>`:`<button class="link" data-act="del">${t('del')}</button>`}</section>
+<section class="card scr"><h2>${t('screens')}</h2>${SCREENS.map(([h,n])=>`<a href="#${h}">${n}</a>`).join('')}</section>`};
+const TABS=[['home','find','magnifying-glass'],['trials','trials','calendar-check'],['shortlist','shortlist','heart'],['account','accTitle','user-circle']];
+const route=()=>{const h=location.hash.slice(1)||'welcome';return h.startsWith('nanny-')?['nanny',h.slice(6)]:h.startsWith('trial-')?['trial',h.slice(6)]:[R[h]?h:'home']};
+function render(keep){
+  const [r,id]=route(),m=$('#app'),y=m.scrollTop;
+  m.innerHTML=R[r](id);m.scrollTop=keep?y:0;
+  document.documentElement.lang=S.lang;
+  const tab={nanny:'home',hire:'trials',kit:'trials',compare:'shortlist',share:'shortlist',invite:'account'}[r]||r,tb=$('#tabs');
+  tb.hidden=['welcome','location','waitlist','login','family','trial'].includes(r);
+  tb.innerHTML=TABS.map(([h,k,ic])=>`<a href="#${h}" class="${tab===h?'on':''}" ${tab===h?'aria-current="page"':''}><i class="${tab===h?'ph-fill':'ph'} ph-${ic}" aria-hidden="true"></i>${t(k)}${h==='shortlist'&&S.list.length?`<span class="n">${S.list.length}</span>`:''}</a>`).join('');
+  const h=location.hash.slice(1)||'welcome';
+  $('#rail').innerHTML=SCREENS.map(([x,n])=>`<a href="#${x}" class="${x===h?'on':''}">${n}</a>`).join('');
+}
+const go=h=>{S.err=null;save();if(location.hash.slice(1)===h)render();else location.hash=h};
+let tm;const toast=m=>{const e=$('#toast');e.textContent=m;e.classList.add('show');clearTimeout(tm);tm=setTimeout(()=>e.classList.remove('show'),2200)};
+const gate=(to,sv)=>{if(S.authed)return false;S.after={to,save:sv};go('login');return true};
+const afterLogin=()=>{const a=S.after||{to:'home'};if(a.save&&!S.list.includes(a.save))S.list.push(a.save);if(!S.family){S.after={to:a.to};go('family')}else{S.after=null;go(a.to)}};
+const syncFam=()=>{const f=$('#famf');if(!f)return;const d=new FormData(f);S.fd.kids=S.fd.kids.map((_,i)=>({m:+d.get('km'+i),y:+d.get('ky'+i)}));S.fd.from=+d.get('from');S.fd.to=+d.get('to');S.fd.ok=!!d.get('ok')};
+const pinCheck=v=>{S.pin=v;S.err=null;if(AREAS[v]){S.area=v;go('home')}else{S.wait=false;go('waitlist')}};
+// DIGIPIN, ported from India Post's reference code (github.com/INDIAPOST-gov/digipin): 4x4 grid, 10 levels, about a 4 m cell
+const DG='FC98J327K456LMPT';
+const dpEnc=(lat,lon)=>{let a=2.5,b=38.5,c=63.5,d=99.5,s='';if(!(lat>=a&&lat<=b&&lon>=c&&lon<=d))return null;
+ for(let i=0;i<10;i++){const la=(b-a)/4,lo=(d-c)/4,r=Math.max(0,Math.min(3,3-Math.floor((lat-a)/la))),k=Math.max(0,Math.min(3,Math.floor((lon-c)/lo)));s+=DG[r*4+k];b=a+la*(4-r);a=a+la*(3-r);c=c+lo*k;d=c+lo}return s};
+const dpDec=q=>{const s=String(q).toUpperCase().replace(/[\s-]/g,'');if(!/^[2-9CFJKLMPT]{10}$/.test(s))return null;let a=2.5,b=38.5,c=63.5,d=99.5;
+ for(const ch of s){const i=DG.indexOf(ch),r=i>>2,k=i&3,la=(b-a)/4,lo=(d-c)/4;b=b-la*r;a=b-la;c=c+lo*k;d=c+lo}return{lat:(a+b)/2,lon:(c+d)/2,d:s}};
+const fmt=s=>s.slice(0,3)+'-'+s.slice(3,6)+'-'+s.slice(6);
+// shortcut: sample places and "within 3 km of an area centre"; the real app uses a places API (Ola Maps or Mappls) and pincode boundaries
+const PLACES=[['27th Main Road, HSR Layout Sector 1','560102',12.915,77.65],['19th Main Road, HSR Layout Sector 2','560102',12.912,77.644],['HSR Layout Sector 6','560102',12.909,77.635],['Koramangala 1st Block','560034',12.929,77.628],['Koramangala 3rd Block','560034',12.930,77.620],['Koramangala 4th Block','560034',12.933,77.630],['100 Feet Road, Indiranagar','560038',12.971,77.641],['12th Main Road, HAL 2nd Stage, Indiranagar','560038',12.970,77.639],['CMH Road, Indiranagar','560038',12.978,77.640],['ITPL Main Road, Whitefield','560066',12.986,77.730],['Whitefield Main Road','560066',12.970,77.749]];
+const CEN={'560102':[12.9116,77.6474],'560034':[12.9352,77.6245],'560038':[12.9719,77.6412],'560066':[12.9698,77.75]};
+const nearPin=(a,b)=>{let p='',m=3;for(const [k,[x,y]] of Object.entries(CEN)){const km=Math.hypot((a-x)*111,(b-y)*108);if(km<m){m=km;p=k}}return p};
+const aName=p=>AREAS[p]?L(AREAS[p]):(PICK.find(x=>x[0]===p)||[,''])[1];
+const row=(v,ic,a,b)=>`<button type="button" data-act="pick" data-v="${v}"><i class="ph ${ic}" aria-hidden="true"></i><span>${esc(a)}${b?`<small>${esc(b)}</small>`:''}</span></button>`;
+const sug=(q,r)=>{q=String(q||'').trim();if(q.length<2)return '';const dp=dpDec(q),lq=q.toLowerCase();
+ if(dp){const p=nearPin(dp.lat,dp.lon);return row('dp:'+dp.d,'ph-hash',t('useDP',{d:fmt(dp.d)}),p?t('near',{a:aName(p)}):'')}
+ if(r!=='trial'&&/^\d{6}$/.test(q))return row('pin:'+q,'ph-envelope-simple',t('usePin',{p:q}),aName(q));
+ const m=PLACES.map((p,i)=>[p,i]).filter(([p])=>[p[0],p[1],AREAS[p[1]]?.hi||''].join(' ').toLowerCase().includes(lq)).slice(0,5);
+ return m.length?m.map(([p,i])=>row('pl:'+i,'ph-map-pin',p[0],`${aName(p[1])} ${p[1]}`)).join(''):`<p class="help">${t('pinErr')}</p>`};
+const srch=lb=>`<label for="q">${lb}</label><div class="sb"><i class="ph ph-magnifying-glass" aria-hidden="true"></i><input id="q" name="q" type="search" autocomplete="off" enterkeyhint="search" placeholder="${t('srch')}" value="${esc(S.sq)}" aria-describedby="qh" aria-controls="sug"></div><p class="help" id="qh">${t('pinHelp')}</p>${err('pinErr')}<div id="sug" class="sug" aria-live="polite">${sug(S.sq,route()[0])}</div>
+<button type="button" class="geo" data-act="geo"><i class="ph ph-crosshair" aria-hidden="true"></i>${t('useLoc')}</button><details class="dpw"><summary><i class="ph ph-question" aria-hidden="true"></i>${t('dpWhat')}</summary><p>${t('dpAbout')}</p></details>`;
+const pickO=v=>{const i=v.indexOf(':'),k=v.slice(0,i),x=v.slice(i+1);
+ if(k==='pl'){const p=PLACES[x];return{t:p[0],lat:p[2],lon:p[3],d:dpEnc(p[2],p[3]),pin:p[1]}}
+ if(k==='dp'){const o=dpDec(x);return{t:'DIGIPIN '+fmt(o.d),...o,pin:nearPin(o.lat,o.lon)}}
+ return{t:x,pin:x}};
+const useLoc=o=>{S.sq='';if(route()[0]==='trial'){S.td.loc=o;S.err=null;save();render(true)}else pinCheck(o.pin)};
+const ACT={
+ lang:v=>{S.lang=v;save();render(true)},area:v=>pinCheck(v),go:v=>go(v),pick:v=>useLoc(pickO(v)),unloc:()=>{S.td.loc=null;render(true)},
+ geo:()=>{const g=navigator.geolocation;if(!g)return toast(t('locFail'));toast(t('locating'));g.getCurrentPosition(p=>{const a=p.coords.latitude,b=p.coords.longitude,d=dpEnc(a,b);if(!d)return toast(t('locFail'));useLoc({t:t('pinned'),lat:a,lon:b,d,pin:nearPin(a,b)})},()=>toast(t('locFail')),{enableHighAccuracy:true,timeout:15000,maximumAge:60000})},
+ f:v=>{S.f=v;save();render(true)},trust:()=>document.getElementById('trust')?.scrollIntoView({behavior:'smooth'}),
+ heart:(v,id)=>{if(gate(location.hash.slice(1)||'home',id))return;const i=S.list.indexOf(id);if(i<0){S.list.push(id);toast(t('added'))}else{S.list.splice(i,1);toast(t('removed'))}save();render(true)},
+ book:(v,id)=>{if(gate('trial-'+id))return;go('trial-'+id)},
+ q:v=>{S.q=S.q===v?null:v;render(true)},
+ addkid:()=>{syncFam();S.fd.kids.push({m:now.getMonth(),y:now.getFullYear()});render(true)},
+ rmkid:v=>{syncFam();S.fd.kids.splice(+v,1);render(true)},
+ mode:v=>{syncFam();S.fd.mode=v;render(true)},
+ lng:v=>{syncFam();const l=S.fd.langs,i=l.indexOf(v);i<0?l.push(v):l.splice(i,1);render(true)},
+ day:v=>{S.td.day=v;render(true)},slot:v=>{S.td.slot=v;render(true)},
+ editnum:()=>{S.sent=false;S.err=null;render()},
+ next:()=>{S.trial.stage++;save();render(true)},clear:()=>{S.trial=null;save();render()},
+ demo:()=>{S.trial={id:'lakshmi',day:dk(days()[1]),slot:'full',addr:'Flat 304, Sector 2, HSR Layout',stage:1};save();render()},
+ plan:v=>{S.plan=v;save();render(true)},accept:(v,id)=>{S.hired=id;save();render(true)},
+ tog:v=>{S[v]=!S[v];save();render(true)},
+ vote:(v,id)=>{S.mv[id]=v;save();render(true)},pvotes:()=>{S.list.forEach(id=>S.pv[id]=PV[id]||'maybe');save();render(true)},
+ pjoin:()=>{S.partner.joined=true;save();toast(t('joined',{p:S.partner.name}));render()},
+ cmp:v=>{if(!S.cmp.includes(v))S.cmp=[S.cmp[1],v].filter(Boolean);render(true)},
+ copy:v=>{try{navigator.clipboard.writeText(v).then(()=>toast(t('copied')),()=>toast(t('copyFail')))}catch(e){toast(t('copyFail'))}},logout:()=>{S.authed=false;S.sent=false;save();render()},
+ del:()=>{S.del=true;render(true)},delno:()=>{S.del=false;render(true)},
+ delyes:()=>{const l=S.lang;S=DEF();S.lang=l;save();toast(t('deleted'));go('welcome')}};
+const SUB={
+ pinf:f=>{const v=f.q.value.trim();S.sq=v;if(/^\d{6}$/.test(v))return useLoc(pickO('pin:'+v));const dp=dpDec(v);if(dp)return useLoc(pickO('dp:'+dp.d));
+  const m=sug(v,'location').match(/data-v="(pl:\d+)"/);if(m)return useLoc(pickO(m[1]));S.err='pinErr';render(true)},
+ waitf:f=>{const v=f.ph.value.trim();if(v&&!/^[6-9]\d{9}$/.test(v)){S.err='phoneErr';render(true);return}S.wait=true;S.err=null;save();render()},
+ loginf:f=>{if(!S.sent){const v=f.ph.value.trim();S.phone=v;if(!/^[6-9]\d{9}$/.test(v)){S.err='phoneErr';render(true);return}if(!f.agree.checked){S.err='agreeErr';render(true);return}S.sent=true;S.err=null;render();$('#code')?.focus()}
+  else{if(f.code.value.trim()!=='123456'){S.err='codeErr';render(true);return}S.authed=true;S.sent=false;afterLogin()}},
+ famf:()=>{syncFam();if(!S.fd.ok){S.err='consentErr';render(true);return}S.family=JSON.parse(JSON.stringify(S.fd));S.fd=null;const to=S.after?.to||'home';S.after=null;go(to)},
+ invf:f=>{if(!S.authed){S.after={to:'invite'};go('login');return}const nm=f.pn.value.trim(),ph=f.pp.value.trim();if(!nm){S.err='nameErr';render(true);return}if(!/^[6-9]\d{9}$/.test(ph)){S.err='phoneErr';render(true);return}S.partner={name:nm,phone:ph,joined:false};S.err=null;save();render()},
+ trialf:f=>{S.td.addr=f.addr.value;if(!S.td.loc){S.err='locErr';render(true);return}if(!S.td.addr.trim()){S.err='addrErr';render(true);return}S.trial={...S.td,stage:1};S.td=null;go('trials')}};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;e.preventDefault();ACT[b.dataset.act]?.(b.dataset.v,b.dataset.id,b)});
+document.addEventListener('submit',e=>{e.preventDefault();SUB[e.target.id]?.(e.target)});
+document.addEventListener('change',e=>{const k=e.target.dataset?.kit;if(k){S.kit=e.target.checked?[...S.kit,k]:S.kit.filter(x=>x!==k);save();return}if(e.target.closest('#famf')&&e.target.tagName==='SELECT'){syncFam();render(true)}});
+document.addEventListener('input',e=>{if(e.target.id==='addr'&&S.td)S.td.addr=e.target.value;if(e.target.id==='q'){S.sq=e.target.value;$('#sug').innerHTML=sug(S.sq,route()[0])}});
+addEventListener('hashchange',()=>{S.err=null;S.del=false;render()});
+render();
+}
+</script>
+</body>
+</html>

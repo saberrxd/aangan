@@ -1,0 +1,11 @@
+# Competitor research stays local: third-party APKs and decompiled material
+teardown/
+# Scratch work
+.scratch/
+# Future app build
+node_modules/
+.expo/
+dist/
+*.apk
+*.keystore
+.env*
