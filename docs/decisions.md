@@ -1,0 +1,28 @@
+# Decision log
+
+Every product, design and technical decision that shapes Aangan, newest last. Each entry says what was decided, why, and what it replaced. Architecture details live in [architecture.md](architecture.md); this log is the short version plus everything that isn't architecture.
+
+**Status:** Active, Amended (a later entry changes part of it), or Superseded.
+
+| # | Date | Decision | Why | Status |
+|---|---|---|---|---|
+| 1 | 2026-12-06 | **Build full-time nanny hiring first**, not the case study's evening-care Phase 1. | Full-time hiring is the bigger, more familiar need and shows the trust problem most clearly. Evening care stays in the [case study](case-study/) as a later phase. | Active |
+| 2 | 2026-12-06 | **English and Hindi** from day one; Kannada later. | Covers most Bengaluru parents and nannies at launch; the string files and `{en, hi}` database fields mean a third language needs no schema change. | Active |
+| 3 | 2026-12-06 | **Brand from the case study**: Anek type; Tulsi for actions and verified facts, Haldi only for what families report, Sindoor only for safety. | One colour per meaning keeps evidence readable at a glance. | Active |
+| 4 | 2026-12-06 | **Browse before login.** Phone OTP only to shortlist or contact. | Parents should see what Aangan offers before handing over a number. | Active |
+| 5 | 2026-12-06 | **Location and serviceability first**, with a waitlist for areas not served yet. | Avoids showing nannies who can't reach you; the waitlist measures demand by area. | Active |
+| 6 | 2026-12-06 | **Stack: Expo (React Native) + Supabase in Mumbai, Android APK installed directly, no Play Store.** No custom API server. | Least code for a one-person team; rules live in the database under row-level security. See architecture decisions 1 to 16. | Active |
+| 7 | 2026-12-06 | **Never store an Aadhaar number.** Masked Aadhaar or another ID, purged after review. | Removes the risk instead of managing it; UIDAI does not allow refusing service without Aadhaar. | Active |
+| 8 | 2026-12-06 | **Stay on free tiers; test OTP numbers only** until there is a business entity (SMS in India needs DLT registration). | Pilot budget is zero; real SMS waits for a company. | Active |
+| 9 | 2026-12-06 | **Both parents decide together.** Partner invite, Yes / Maybe / No verdicts, side-by-side compare, a read-only WhatsApp link for grandparents. A family has members, not one owner. | Hiring a nanny is a couple's decision; changing ownership after launch would mean rewriting every access rule. | Active |
+| 10 | 2026-12-06 | **Home banners follow the family's journey** (invite partner, waiting for a verdict, book a trial, trial-day kit, first week), not promotions. Evidence posters with real numbers instead of illustrations. | Every banner should be the next useful step; we own no illustrations and stock cartoons undercut trust. | Active |
+| 11 | 2026-12-06 | **Home is server-driven**: `home_sections` rows, one component per type, unknown types skipped. | Change the home screen without shipping a new APK; old APKs never crash on new section types. | Active |
+| 12 | 2026-12-06 | **Clickable HTML prototype before any app code**, all screens, reviewed on the phone. | Cheapest way to get the flow right before building it twice. | Done |
+| 13 | 2026-12-06 | **White background always**, no dark mode; brand colours carry contrast. Every button labelled and findable (labelled Shortlist button, check marks on selected options, visible demo-only controls). | Founder's call after reviewing on the phone. Replaces the case study's dark-mode requirement. | Active |
+| 14 | 2026-12-06 | **Address entry is one search bar** that takes a street, a pincode or a [DIGIPIN](https://github.com/INDIAPOST-gov/digipin), plus "use my current location". DIGIPIN is computed on the phone from India Post's open algorithm; a separate field takes the flat number. | DIGIPIN pins a ~4 m square without a map API; street search will need Ola Maps or Mappls at the build stage. | Active |
+| 15 | 2026-12-06 | **Competitor teardown stays out of the public repo.** | Reverse-engineering findings about named companies don't belong in a public portfolio. | Active |
+| 16 | 2026-12-06 | **Only the dev database (`aangan-dev`) exists for now**; production is created at the pilot in a separate Supabase account. | The Supabase connector used for development can see the whole account; keeping prod elsewhere keeps real ID documents out of its reach. Amends architecture decision 7. | Active |
+| 17 | 2026-12-06 | **App milestones run on sample data first**; Supabase arrives in milestone 4, after a fresh backend / security / DevOps review. Testing in Expo Go over the same Wi-Fi. | Screens on the phone fastest; the database design benefits from knowing the final screens. | Active |
+| 18 | 2026-12-06 | **Only libraries that run in Expo Go until the first APK build**: fonts via `useFonts`, JavaScript tabs, Phosphor icons through `react-native-svg`, AsyncStorage. | Expo Go can't load extra native code; this keeps the scan-and-test loop working. | Active |
+| 19 | 2026-12-06 | **UI text in `app/src/locales/{en,hi}.json`, read by a small `t()` helper** instead of i18next. The JSON is generated from the prototype so wording stays identical. | Interpolation is all we use; one less dependency. Amends architecture decision 13 (i18next). | Active |
+| 20 | 2026-12-06 | **Git workflow:** `main` is always runnable; each milestone is built on its own branch (`app/m1-foundation`, `app/m2-login-shortlist`, ...) and merged through a pull request that says what to test. Every decision lands in this log in the same PR. | Readable history for reviewers; each PR is one testable step. | Active |

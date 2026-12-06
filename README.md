@@ -4,17 +4,23 @@
 
 Aangan is a nanny-hiring app for Indian cities, starting in Bengaluru. Parents see what was actually checked about a nanny (police verification, references, training) and what other families reported about her, with each claim showing where it came from. Both parents decide together, and the hire starts with a paid trial day before a monthly plan.
 
-> Status: clickable prototype, design stage. Every nanny, price and date in it is sample data.
+> Status: building the Android app (milestone 1 of 5 done). Every nanny, price and date is sample data.
 
 ## What's in this repo
 
 | Path | What it is |
 |---|---|
+| [`app/`](app/) | The real Android app in Expo (React Native), built milestone by milestone. |
 | [`prototype/`](prototype/) | Clickable parent-app prototype: one HTML file, no build step. English and Hindi. |
 | [`prototype/tests/`](prototype/tests/) | Smoke test that visits every screen in both languages and runs the full hiring flow. |
 | [`docs/case-study/`](docs/case-study/) | The original product case study: problem, market, bets, unit economics, screens. |
+| [`docs/decisions.md`](docs/decisions.md) | Decision log: every product, design and technical call, and why. |
 | [`docs/architecture.md`](docs/architecture.md) | Technical architecture decisions for the real app, from a backend / security / DevOps review. |
 | [`docs/issue.md`](docs/issue.md) | The brief the architecture review worked from. |
+
+## How this repo is worked on
+
+`main` is always runnable. Each milestone is built on its own branch and merged through a pull request that says what changed and what to test; every decision is added to the [decision log](docs/decisions.md) in the same pull request.
 
 ## Run the prototype
 
@@ -55,6 +61,10 @@ Expo (React Native) and Supabase (Postgres with row-level security, phone OTP, s
 - [x] Research how Indian home-service apps onboard customers and workers
 - [x] Architecture review
 - [x] Clickable prototype, English and Hindi
-- [ ] Parent app in Expo with sample nannies
+- [x] App milestone 1: welcome, location search with DIGIPIN, home, nanny profile
+- [ ] App milestone 2: phone login, shortlist, family details
+- [ ] App milestone 3: decide together, trial day, hire
+- [ ] App milestone 4: Supabase backend
+- [ ] App milestone 5: installable APK
 - [ ] Nanny sign-up with verification checklist
 - [ ] Pilot in a few Bengaluru areas
