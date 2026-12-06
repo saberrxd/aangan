@@ -19,7 +19,7 @@ Plan: [demand-test-1.md](demand-test-1.md). Ad images: [`ads/`](ads/). Landing p
 
 ## C. Landing page (me, after the pull request is merged)
 
-- [ ] Turn on GitHub Pages (source: GitHub Actions). The workflow in `.github/workflows/pages.yml` publishes `site/` on every push to `main`.
+- [ ] Turn on GitHub Pages so `site/` is published (method to be chosen: see the pull request).
 - [ ] Fill in `CONTACT` and `FORM` at the bottom of `site/index.html`.
 - [ ] Test on the S26: `?v=a`, `?v=b`, a wrong number (error shows), and a full sign-up (row appears in the Sheet with the right variant).
 
