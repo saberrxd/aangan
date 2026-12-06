@@ -11,9 +11,11 @@ Aangan is a nanny-hiring app for Indian cities, starting in Bengaluru. Parents s
 | Path | What it is |
 |---|---|
 | [`app/`](app/) | The real Android app in Expo (React Native), built milestone by milestone. |
+| [`site/`](site/) | Landing page with the waitlist for the first demand test (GitHub Pages). |
 | [`prototype/`](prototype/) | Clickable parent-app prototype: one HTML file, no build step. English and Hindi. |
 | [`prototype/tests/`](prototype/tests/) | Smoke test that visits every screen in both languages and runs the full hiring flow. |
 | [`docs/case-study/`](docs/case-study/) | The original product case study: problem, market, bets, unit economics, screens. |
+| [`docs/marketing/`](docs/marketing/) | Demand test 1: plan, ad images, ad copy and launch checklist. |
 | [`docs/decisions.md`](docs/decisions.md) | Decision log: every product, design and technical call, and why. |
 | [`docs/architecture.md`](docs/architecture.md) | Technical architecture decisions for the real app, from a backend / security / DevOps review. |
 | [`docs/issue.md`](docs/issue.md) | The brief the architecture review worked from. |
